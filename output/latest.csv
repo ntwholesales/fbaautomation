@@ -1,42 +1,43 @@
 score,brand,asin,title,sales_rank,offer_count,rating,review_count,price_usd,amazon_sells_it,amazon_url
-78.59,Philips,B0BS747TYL,Philips OneBlade 5 Stainless Steel Original Replacement Blades Compatible with all OneBlade Electric Razors (model QP250,428,,4.7,22820,,False,https://www.amazon.com/dp/B0BS747TYL
-77.79,Philips,B0D94NPDMD,"Philips Ultra AA Batteries, Pack of 100, Alkaline 1.5V, LR6 | Bulk Power for Offices, Remotes, Wireless Mice and Torches",16,1,4.7,1264,22.29,True,https://www.amazon.com/dp/B0D94NPDMD
-77.79,Philips,B0D94JGQGX,"Philips Ultra AA Batteries, Pack of 40, Alkaline 1.5V, LR6 | Long-Lasting Power for Remotes, Toys, Clocks and Game Contr",16,1,4.7,1264,13.49,True,https://www.amazon.com/dp/B0D94JGQGX
-77.79,Philips,B0D94HHMGB,"Philips Ultra AA & AAA Batteries, Mixed Pack of 40, Alkaline 1.5V, LR6/LR03 | Everyday Power for Remotes, Toys, Torches ",16,1,4.7,2357,11.99,True,https://www.amazon.com/dp/B0D94HHMGB
-77.79,Philips,B0D94JNXXB,"Philips Ultra AA/AAA Alkaline Batteries Combo - Great Value for Mixed Uses, Pack of 96",16,1,4.7,2357,17.73,True,https://www.amazon.com/dp/B0D94JNXXB
-77.79,Philips,B0D94J5329,"Philips Ultra AA & AAA Batteries, Mixed Pack of 48, Alkaline 1.5V, LR6/LR03 | Long-Lasting Power for Remotes, Toys, Game",16,1,4.7,2357,9.38,True,https://www.amazon.com/dp/B0D94J5329
-77.39,Philips,B0D94JY3L1,"Philips Ultra AAA Batteries, Pack of 40, Alkaline 1.5V, LR03 | Long-Lasting Power for Remotes, Toys, Clocks and Wireless",16,1,4.6,1110,12.99,True,https://www.amazon.com/dp/B0D94JY3L1
-77.39,Philips,B0D94DZSHJ,"Philips Ultra AAA Batteries, Pack of 100, Alkaline 1.5V, LR03 | Bulk Power for Offices, Remotes, Wireless Keyboards and ",16,1,4.6,1110,20.57,True,https://www.amazon.com/dp/B0D94DZSHJ
-77.19,Philips,B0CHZ43H7B,"Philips OneBlade Original 360 Blade Heads, Compatible with All OneBlade and Pro Electric Shaver & Trimmers, Original fro",415,1,4.6,6240,25.99,True,https://www.amazon.com/dp/B0CHZ43H7B
-76.35,Philips,B09ZBKRTZM,"Philips LED Classic Spot Light Bulb 3 Pack [Warm White 2700K - GU10] 35W, Non Dimmable. for Home Indoor Lighting",102,2,4.6,2355,10.67,True,https://www.amazon.com/dp/B09ZBKRTZM
-76.35,Philips,B09ZBJ883F,"Philips LED Classic Spot Light Bulb 2 Pack [Warm White 2700K - GU10] 35W, Non Dimmable. for Home Indoor Lighting",102,2,4.6,2353,7.6,True,https://www.amazon.com/dp/B09ZBJ883F
-76.22,Philips,B09ZBJPNK3,"Philips LED Classic Spot Light Bulb 2 Pack [Warm White 2700K - GU10] 50W, Non Dimmable. for Home Indoor Lighting, Value ",102,2,4.6,987,6.86,True,https://www.amazon.com/dp/B09ZBJPNK3
-76.22,Philips,B09ZBJT5KB,"Philips LED Classic Spot Light Bulb 3 Pack [Warm White 2700K - GU10] 50W, Non Dimmable. for Home Indoor Lighting, Value ",102,2,4.6,987,9.95,True,https://www.amazon.com/dp/B09ZBJT5KB
-75.35,Philips,B09ZBKKGHV,"Philips Classic Spotlight Bulb, GU10 Pack of 6",102,3,4.6,2355,10.99,True,https://www.amazon.com/dp/B09ZBKKGHV
-75.35,Philips,B01KHILJ5O,"Philips Classic Spotlight LED Bulb, GU10, Pack of 6",102,3,4.6,27487,14.39,True,https://www.amazon.com/dp/B01KHILJ5O
-75.15,Philips,B0DHZN7Q4Q,"Philips Sonicare W2 Optimal White, Genuine Replacement Toothbrush Heads, Black, 4 Pack, HX6064/88",499,3,4.6,3443,24.0,True,https://www.amazon.com/dp/B0DHZN7Q4Q
-74.53,Philips,B0F79XWF8H,"Philips Multigroom 3000 Series All-in-One 7-Piece Trimmer - Shaver and Clipper for Beard and Hair, Self-Sharpening Skin-",144,3,4.4,1887,24.99,True,https://www.amazon.com/dp/B0F79XWF8H
-73.52,Philips,B0DXLBZF4Q,"Philips OneBlade Hybrid 360 Blade Technology Electric Shaver for Face & Body, Beard Trimmer/Groomer with 3 x 360 Blade, ",161,4,4.4,13933,50.49,True,https://www.amazon.com/dp/B0DXLBZF4Q
-72.92,Philips,B0D94KKF6D,"Philips Ultra C Batteries, Pack of 20, Alkaline 1.5V, LR14 | High-Capacity Power for Torches, Radios and Musical Toys",16,1,4.6,553,16.99,True,https://www.amazon.com/dp/B0D94KKF6D
-72.65,Philips,B0B9RQB3NQ,"Philips Facial Hair Remover 5000 Series, Personal Groomer for Women, Cordless and Compact, with Hypollergenic Head, Gent",292,4,4.2,1773,21.95,True,https://www.amazon.com/dp/B0B9RQB3NQ
+79.55,Philips,B0DF7LPJSR,"PHILIPS Evnia 32M2C5501-32 inch QHD Curved Gaming Monitor, 180 Hz, 1 ms GtG, FreeSync Premium (2560x1440, 2x HDMI 2.0, 1",482,11,4.4,319,232.0,False,https://www.amazon.com/dp/B0DF7LPJSR
+78.65,Philips,B0BS747TYL,Philips OneBlade 5 Stainless Steel Original Replacement Blades Compatible with all OneBlade Electric Razors (model QP250,308,,4.7,22820,,False,https://www.amazon.com/dp/B0BS747TYL
+77.79,Philips,B0D94NPDMD,"Philips Ultra AA Batteries, Pack of 100, Alkaline 1.5V, LR6 | Bulk Power for Offices, Remotes, Wireless Mice and Torches",16,1,4.7,1269,22.29,True,https://www.amazon.com/dp/B0D94NPDMD
+77.79,Philips,B0D94JGQGX,"Philips Ultra AA Batteries, Pack of 40, Alkaline 1.5V, LR6 | Long-Lasting Power for Remotes, Toys, Clocks and Game Contr",16,1,4.7,1269,13.49,True,https://www.amazon.com/dp/B0D94JGQGX
+77.79,Philips,B0D94HHMGB,"Philips Ultra AA & AAA Batteries, Mixed Pack of 40, Alkaline 1.5V, LR6/LR03 | Everyday Power for Remotes, Toys, Torches ",16,1,4.7,2368,11.99,True,https://www.amazon.com/dp/B0D94HHMGB
+77.79,Philips,B0D94JNXXB,"Philips Ultra AA/AAA Alkaline Batteries Combo - Great Value for Mixed Uses, Pack of 96",16,1,4.7,2368,17.77,True,https://www.amazon.com/dp/B0D94JNXXB
+77.79,Philips,B0D94J5329,"Philips Ultra AA & AAA Batteries, Mixed Pack of 48, Alkaline 1.5V, LR6/LR03 | Long-Lasting Power for Remotes, Toys, Game",16,1,4.7,2368,9.38,True,https://www.amazon.com/dp/B0D94J5329
+77.39,Philips,B0D94JY3L1,"Philips Ultra AAA Batteries, Pack of 40, Alkaline 1.5V, LR03 | Long-Lasting Power for Remotes, Toys, Clocks and Wireless",16,1,4.6,1116,12.99,True,https://www.amazon.com/dp/B0D94JY3L1
+77.39,Philips,B0D94DZSHJ,"Philips Ultra AAA Batteries, Pack of 100, Alkaline 1.5V, LR03 | Bulk Power for Offices, Remotes, Wireless Keyboards and ",16,1,4.6,1116,20.57,True,https://www.amazon.com/dp/B0D94DZSHJ
+76.36,Philips,B09ZBJ883F,"Philips LED Classic Spot Light Bulb 2 Pack [Warm White 2700K - GU10] 35W, Non Dimmable. for Home Indoor Lighting",85,2,4.6,2355,7.6,True,https://www.amazon.com/dp/B09ZBJ883F
+76.34,Philips,B09ZBKRTZM,"Philips LED Classic Spot Light Bulb 3 Pack [Warm White 2700K - GU10] 35W, Non Dimmable. for Home Indoor Lighting",112,2,4.6,2356,10.67,True,https://www.amazon.com/dp/B09ZBKRTZM
+76.22,Philips,B09ZBJT5KB,"Philips LED Classic Spot Light Bulb 3 Pack [Warm White 2700K - GU10] 50W, Non Dimmable. for Home Indoor Lighting, Value ",112,2,4.6,988,9.95,True,https://www.amazon.com/dp/B09ZBJT5KB
+76.21,Philips,B09ZBJPNK3,"Philips LED Classic Spot Light Bulb 2 Pack [Warm White 2700K - GU10] 50W, Non Dimmable. for Home Indoor Lighting, Value ",112,2,4.6,987,6.87,True,https://www.amazon.com/dp/B09ZBJPNK3
+75.34,Philips,B09ZBKKGHV,"Philips Classic Spotlight Bulb, GU10 Pack of 6",112,3,4.6,2356,10.99,True,https://www.amazon.com/dp/B09ZBKKGHV
+75.34,Philips,B01KHILJ5O,"Philips Classic Spotlight LED Bulb, GU10, Pack of 6",112,3,4.6,27494,14.39,True,https://www.amazon.com/dp/B01KHILJ5O
+74.54,Philips,B0F79XWF8H,"Philips Multigroom 3000 Series All-in-One 7-Piece Trimmer - Shaver and Clipper for Beard and Hair, Self-Sharpening Skin-",126,3,4.4,1892,24.99,True,https://www.amazon.com/dp/B0F79XWF8H
+72.97,Philips,B0D94KKF6D,"Philips Ultra C Batteries, Pack of 20, Alkaline 1.5V, LR14 | High-Capacity Power for Torches, Radios and Musical Toys",16,1,4.6,558,16.99,True,https://www.amazon.com/dp/B0D94KKF6D
+72.59,Philips,B0B9RQB3NQ,"Philips Facial Hair Remover 5000 Series, Personal Groomer for Women, Cordless and Compact, with Hypollergenic Head, Gent",411,4,4.2,1777,21.95,True,https://www.amazon.com/dp/B0B9RQB3NQ
+72.5,Philips,B0DXLBZF4Q,"Philips OneBlade Hybrid 360 Blade Technology Electric Shaver for Face & Body, Beard Trimmer/Groomer with 3 x 360 Blade, ",195,5,4.4,13983,50.22,True,https://www.amazon.com/dp/B0DXLBZF4Q
 72.01,Philips,B0D94L16X6,"Philips Ultra 9V Batteries, Pack of 20, Alkaline, 6LR61 | Long-Lasting Power for Smoke Alarms, Radios and Guitar Pedals",16,1,4.7,422,19.49,True,https://www.amazon.com/dp/B0D94L16X6
-71.41,Philips,B0D94J2P12,"Philips Ultra D Batteries, Pack of 20, Alkaline 1.5V, LR20 | High-Capacity Power for Torches, Lanterns and Portable Radi",16,1,4.6,402,22.49,True,https://www.amazon.com/dp/B0D94J2P12
-70.96,Philips,B0DCGK4MT7,"Philips Sonicare 5300 Electric Toothbrush, Sonic Toothbrush with 2 Intensity Levels, Pressure Alert, EasyStart, SmarTime",484,6,4.3,2934,52.99,True,https://www.amazon.com/dp/B0DCGK4MT7
-69.79,Philips,B0CF2DJHFQ,"Philips 1000 Series Fabric Shaver, Rechargeable, USB, Safe on Garments",21,7,4.2,3052,28.09,True,https://www.amazon.com/dp/B0CF2DJHFQ
-69.74,Philips,B0F32SKXXH,"Philips OneBlade Travel Case - Perfect When On The Go, Prevents Damage, Compatible with QP27XX, QP28XX and QP6XXX, Model",161,1,4.5,282,12.89,True,https://www.amazon.com/dp/B0F32SKXXH
-69.35,Philips,B09ZBJDMM6,"Philips LED Lighting Classic Spotlight LED Bulb, GU10, Pack of 6",102,9,4.6,1688,13.99,True,https://www.amazon.com/dp/B09ZBJDMM6
-68.88,Philips,B0HJDB7H12,"PHILIPS 32E3C2500 32 inch WQHD Monitor Curved, 144Hz, VA Panel, 4ms GtG, Adaptive Sync, HDR10, Speakers, (2560x1440 HDMI",230,1,,,266.36,False,https://www.amazon.com/dp/B0HJDB7H12
-68.68,Philips,B0BWFNBJ7C,"Philips Avent Natural Response Baby Bottle - 3 x 260ml Baby Milk Bottle for Newborns and Up, BPA Free, 1+ Months (Model ",239,10,4.7,4350,14.24,True,https://www.amazon.com/dp/B0BWFNBJ7C
-68.19,Philips,B0H294WYY1,"Philips OneBlade Original 360 Blade Heads, Compatible with all OneBlade and Pro Electric Shaver & Trimmers, Original fro",415,10,4.6,6240,32.81,True,https://www.amazon.com/dp/B0H294WYY1
-66.86,Philips,B0HJDHRJR1,"PHILIPS 32E3C2200 32 inch FHD Monitor Curved, 144Hz, VA Panel, 4ms GtG, Adaptive Sync, HDR10, Speakers, (1920x1080 HDMI ",230,2,4.4,138,179.0,True,https://www.amazon.com/dp/B0HJDHRJR1
-65.99,Philips,B00E3862DE,"Philips Lint Remover and Fabric Shaver, 8800 rpm, 3 Blades, for Clothes",26,12,4.5,152384,15.99,True,https://www.amazon.com/dp/B00E3862DE
-64.73,Philips,B0DFVRT79C,"Philips TAR1609 Portable FM/AM radio with Internal Rechargeable Battery, AAA Battery & Crank Backup, Solar Power, Built-",33,7,4.6,335,34.95,True,https://www.amazon.com/dp/B0DFVRT79C
-63.86,Philips,B0HJDM1S11,"PHILIPS 27E3C2500 27 inch WQHD Monitor Curved, 144Hz, VA Panel, 4ms GtG, Adaptive Sync, HDR10, Speakers, (2560x1440 HDMI",230,5,4.4,138,153.94,True,https://www.amazon.com/dp/B0HJDM1S11
-63.7,Philips,B0GYSPCL4G,"Philips TAR3500 Multi‑Powered Emergency Radio with AM/FM, SOS Siren & Power Bank",162,2,3.8,58,49.0,True,https://www.amazon.com/dp/B0GYSPCL4G
-62.99,Philips,B07M8J529S,"Philips Fabric Shaver and Lint Remover, 8800 rpm, Safe on Clothes",21,15,4.5,152384,15.97,True,https://www.amazon.com/dp/B07M8J529S
-61.88,Philips,B0CV4922DR,"PHILIPS 32E1N3100LA - 32 inch Full HD Monitor, Speaker, Tilt (1920x1080, VGA, HMDI 1.4) Black",230,7,4.4,139,169.99,True,https://www.amazon.com/dp/B0CV4922DR
-61.12,Philips,B0CQSPXF5B,"PHILIPS 271V8AW- 27 Inch FHD White Monitor, 75Hz, 4ms, VA, Speakers, AdaptiveSync, Flickerfree, Anti-Glare (1920 x 1080,",230,10,4.5,324,96.09,True,https://www.amazon.com/dp/B0CQSPXF5B
-59.26,Philips,B0CRHXT8HF,"PHILIPS 241V8AW - 24"" FHD Monitor with inbuilt Speakers (1920x1080, 75 Hz, VGA, HDMI) White",230,13,4.5,438,75.0,True,https://www.amazon.com/dp/B0CRHXT8HF
-57.84,Philips,B0H2F6Q36R,"Philips Sonicare Compact Flosser 1000 − Compact Water Flosser for Teeth with 3 Flossing Modes, IPX7 Water-Resistant Oral",408,11,4.6,64,49.99,True,https://www.amazon.com/dp/B0H2F6Q36R
-56.5,Philips,B0CN3F3ZDB,"Philips Sonicare Cordless Power Flosser 3000 Oral Irrigator - Water Flosser for Teeth, Gums and Dental Care, White (Mode",408,14,4.3,350,49.49,True,https://www.amazon.com/dp/B0CN3F3ZDB
-44.88,Philips,B0HJDC8S4W,"PHILIPS 27E3C2200 27 inch FHD Monitor Curved, 144Hz, VA Panel, 4ms GtG, Adaptive Sync, HDR10, Speakers, (1920x1080 HDMI ",230,5,,,120.0,True,https://www.amazon.com/dp/B0HJDC8S4W
+71.44,Philips,B0D94J2P12,"Philips Ultra D Batteries, Pack of 20, Alkaline 1.5V, LR20 | High-Capacity Power for Torches, Lanterns and Portable Radi",16,1,4.6,405,22.49,True,https://www.amazon.com/dp/B0D94J2P12
+70.79,Philips,B0CF2DJHFQ,"Philips 1000 Series Fabric Shaver, Rechargeable, USB, Safe on Garments",24,6,4.2,3056,28.09,True,https://www.amazon.com/dp/B0CF2DJHFQ
+70.34,Philips,B09ZBJDMM6,"Philips LED Lighting Classic Spotlight LED Bulb, GU10, Pack of 6",112,8,4.6,1692,13.99,True,https://www.amazon.com/dp/B09ZBJDMM6
+69.72,Philips,B0F32SKXXH,"Philips OneBlade Travel Case - Perfect When On The Go, Prevents Damage, Compatible with QP27XX, QP28XX and QP6XXX, Model",195,1,4.5,282,13.09,True,https://www.amazon.com/dp/B0F32SKXXH
+68.86,Philips,B0HJDB7H12,"PHILIPS 32E3C2500 32 inch WQHD Monitor Curved, 144Hz, VA Panel, 4ms GtG, Adaptive Sync, HDR10, Speakers, (2560x1440 HDMI",278,1,,,266.36,False,https://www.amazon.com/dp/B0HJDB7H12
+68.68,Philips,B0BWFNBJ7C,"Philips Avent Natural Response Baby Bottle - 3 x 260ml Baby Milk Bottle for Newborns and Up, BPA Free, 1+ Months (Model ",233,10,4.7,4357,14.24,True,https://www.amazon.com/dp/B0BWFNBJ7C
+66.99,Philips,B00E3862DE,"Philips Lint Remover and Fabric Shaver, 8800 rpm, 3 Blades, for Clothes",26,11,4.5,152423,15.99,True,https://www.amazon.com/dp/B00E3862DE
+65.57,Philips,B0DF7JTXR9,"PHILIPS Evnia 27M2C5201L - 27 inch FHD Curved Gaming Monitor, 180 Hz, 1 ms GtG, FreeSync Prem. (1920x1080, 2x HDMI 2.0, ",482,5,4.6,241,134.0,True,https://www.amazon.com/dp/B0DF7JTXR9
+64.8,Philips,B0DFVRT79C,"Philips TAR1609 Portable FM/AM radio with Internal Rechargeable Battery, AAA Battery & Crank Backup, Solar Power, Built-",19,7,4.6,341,34.95,True,https://www.amazon.com/dp/B0DFVRT79C
+63.87,Philips,B0HJDM1S11,"PHILIPS 27E3C2500 27 inch WQHD Monitor Curved, 144Hz, VA Panel, 4ms GtG, Adaptive Sync, HDR10, Speakers, (2560x1440 HDMI",224,5,4.4,138,154.2,True,https://www.amazon.com/dp/B0HJDM1S11
+63.69,Philips,B0GYSPCL4G,"Philips TAR3500 Multi‑Powered Emergency Radio with AM/FM, SOS Siren & Power Bank",170,2,3.8,58,49.0,True,https://www.amazon.com/dp/B0GYSPCL4G
+61.86,Philips,B0CV4922DR,"PHILIPS 32E1N3100LA - 32 inch Full HD Monitor, Speaker, Tilt (1920x1080, VGA, HMDI 1.4) Black",278,7,4.4,140,169.99,True,https://www.amazon.com/dp/B0CV4922DR
+61.79,Philips,B087VM4TW9,"Philips NT3650/16 Nose Trimmer Window Box, Grey, 1 Count (Pack of 1), Unisex Adult",420,14,4.0,46313,8.89,True,https://www.amazon.com/dp/B087VM4TW9
+61.12,Philips,B0CQSPXF5B,"PHILIPS 271V8AW- 27 Inch FHD White Monitor, 75Hz, 4ms, VA, Speakers, AdaptiveSync, Flickerfree, Anti-Glare (1920 x 1080,",278,10,4.5,326,96.1,True,https://www.amazon.com/dp/B0CQSPXF5B
+59.26,Philips,B0CRHXT8HF,"PHILIPS 241V8AW - 24"" FHD Monitor with inbuilt Speakers (1920x1080, 75 Hz, VGA, HDMI) White",278,13,4.5,440,75.0,True,https://www.amazon.com/dp/B0CRHXT8HF
+57.89,Philips,B0H2F6Q36R,"Philips Sonicare Compact Flosser 1000 − Compact Water Flosser for Teeth with 3 Flossing Modes, IPX7 Water-Resistant Oral",335,11,4.6,66,49.99,True,https://www.amazon.com/dp/B0H2F6Q36R
+56.81,Philips,B0F8VZS3QJ,"PHILIPS 27M2N3501PA 27 Inch QHD Monitor, 260Hz, Fast IPS, 0.3ms MPRT Adaptive Sync HDR400 Height Adjustment (2560x1440,H",482,12,4.4,145,159.0,True,https://www.amazon.com/dp/B0F8VZS3QJ
+56.53,Philips,B0CN3F3ZDB,"Philips Sonicare Cordless Power Flosser 3000 Oral Irrigator - Water Flosser for Teeth, Gums and Dental Care, White (Mode",335,14,4.3,350,49.49,True,https://www.amazon.com/dp/B0CN3F3ZDB
+55.86,Philips,B0DJD4SX35,"PHILIPS Evnia 34M2C5501A - 34 inch WQHD Curved Gaming Monitor, 180 Hz, 1 ms, FreeSync Premium, Ambiglow (3440x1440, 2x H",482,15,4.4,350,238.97,True,https://www.amazon.com/dp/B0DJD4SX35
+55.68,Philips,B0FDGNY9LK,"PHILIPS Evnia 27M2N3800A - 27 inch 4K Gaming Monitor, IPS, 4K 160 Hz/FHD 320Hz Dual Frame, 0.5 ms, HDR400, G-Sync comp, ",482,12,4.3,72,219.0,True,https://www.amazon.com/dp/B0FDGNY9LK
+47.86,Philips,B0HJDHRJR1,"PHILIPS 32E3C2200 32 inch FHD Monitor Curved, 144Hz, VA Panel, 4ms GtG, Adaptive Sync, HDR10, Speakers, (1920x1080 HDMI ",278,2,,,179.0,True,https://www.amazon.com/dp/B0HJDHRJR1
+44.86,Philips,B0HJDC8S4W,"PHILIPS 27E3C2200 27 inch FHD Monitor Curved, 144Hz, VA Panel, 4ms GtG, Adaptive Sync, HDR10, Speakers, (1920x1080 HDMI ",278,5,,,120.0,True,https://www.amazon.com/dp/B0HJDC8S4W
