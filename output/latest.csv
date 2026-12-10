@@ -1,45 +1,45 @@
 score,brand,asin,title,sales_rank,offer_count,rating,review_count,price_usd,amazon_sells_it,amazon_url
-96.24,Philips,B0BWNV8JMX,Philips SDXC Card 512GB + SD Adapter UHS-I U1 Reads up to 80MB/s A1 Fast App Performance V10 Memory Card for Smartphones,319,2,4.6,9508,111.11,False,https://www.amazon.com/dp/B0BWNV8JMX
-94.24,Philips,B00FEFFVRI,Philips Micro SDHC 8 GB Class 10 Memory Card with Adapter,320,4,4.6,9511,9.65,False,https://www.amazon.com/dp/B00FEFFVRI
-94.24,Philips,B073WF6FNT,Philips Micro SDXC Card 128 GB Class 10 UHS-I U1 with Adaptor,320,4,4.6,9511,25.97,False,https://www.amazon.com/dp/B073WF6FNT
-93.24,Philips,B00FEFN30U,Philips 16 GB Class 10 Micro SDHC Memory Card with Adapter,319,5,4.6,9511,8.3,False,https://www.amazon.com/dp/B00FEFN30U
-91.24,Philips,B00I3W1Y2K,Philips 32 GB Class 10 Micro SDHC Memory Card with Adapter,320,7,4.6,9511,10.61,False,https://www.amazon.com/dp/B00I3W1Y2K
-90.45,Philips,B091J61SBW,Philips Portable Radio TAR1506/00,431,1,4.0,567,34.6,False,https://www.amazon.com/dp/B091J61SBW
-90.24,Philips,B00KL2M3DO,Philips - Micro SDHC 64 GB Class 10 Memory Card + Adapter,320,8,4.6,9508,13.38,False,https://www.amazon.com/dp/B00KL2M3DO
-89.38,Philips,B00PGD1TLK,3 x PHILIPS 25w SES E14 Small Screw Cap Pygmy Lamps >300 Degree C Microwave / Oven Rated Light Bulbs Pack,440,8,4.4,4215,6.7,False,https://www.amazon.com/dp/B00PGD1TLK
-78.71,Philips,B0BS747TYL,Philips OneBlade 5 Stainless Steel Original Replacement Blades Compatible with all OneBlade Electric Razors (model QP250,177,,4.7,22820,,False,https://www.amazon.com/dp/B0BS747TYL
-77.78,Philips,B0D94NPDMD,"Philips Ultra AA Batteries, Pack of 100, Alkaline 1.5V, LR6 | Bulk Power for Offices, Remotes, Wireless Mice and Torches",31,1,4.7,1284,23.45,True,https://www.amazon.com/dp/B0D94NPDMD
-77.78,Philips,B0D94JGQGX,"Philips Ultra AA Batteries, Pack of 40, Alkaline 1.5V, LR6 | Long-Lasting Power for Remotes, Toys, Clocks and Game Contr",31,1,4.7,1284,13.49,True,https://www.amazon.com/dp/B0D94JGQGX
-77.78,Philips,B0D94HHMGB,"Philips Ultra AA & AAA Batteries, Mixed Pack of 40, Alkaline 1.5V, LR6/LR03 | Everyday Power for Remotes, Toys, Torches ",31,1,4.7,2390,11.99,True,https://www.amazon.com/dp/B0D94HHMGB
-77.78,Philips,B0D94JNXXB,"Philips Ultra AA/AAA Alkaline Batteries Combo - Great Value for Mixed Uses, Pack of 96",31,1,4.7,2385,18.0,True,https://www.amazon.com/dp/B0D94JNXXB
-77.78,Philips,B0D94J5329,"Philips Ultra AA & AAA Batteries, Mixed Pack of 48, Alkaline 1.5V, LR6/LR03 | Long-Lasting Power for Remotes, Toys, Game",31,1,4.7,2390,9.44,True,https://www.amazon.com/dp/B0D94J5329
-77.38,Philips,B0D94JY3L1,"Philips Ultra AAA Batteries, Pack of 40, Alkaline 1.5V, LR03 | Long-Lasting Power for Remotes, Toys, Clocks and Wireless",31,1,4.6,1131,12.99,True,https://www.amazon.com/dp/B0D94JY3L1
-77.38,Philips,B0D94DZSHJ,"Philips Ultra AAA Batteries, Pack of 100, Alkaline 1.5V, LR03 | Bulk Power for Offices, Remotes, Wireless Keyboards and ",31,1,4.6,1131,20.57,True,https://www.amazon.com/dp/B0D94DZSHJ
-76.37,Philips,B09ZBKRTZM,"Philips LED Classic Spot Light Bulb 3 Pack [Warm White 2700K - GU10] 35W, Non Dimmable. for Home Indoor Lighting",52,2,4.6,2368,8.49,True,https://www.amazon.com/dp/B09ZBKRTZM
-76.37,Philips,B09ZBJ883F,"Philips LED Classic Spot Light Bulb 2 Pack [Warm White 2700K - GU10] 35W, Non Dimmable. for Home Indoor Lighting",52,2,4.6,2368,6.09,True,https://www.amazon.com/dp/B09ZBJ883F
-76.3,Philips,B09ZBJPNK3,"Philips LED Classic Spot Light Bulb 2 Pack [Warm White 2700K - GU10] 50W, Non Dimmable. for Home Indoor Lighting, Value ",52,2,4.6,993,5.67,True,https://www.amazon.com/dp/B09ZBJPNK3
-76.3,Philips,B09ZBJT5KB,"Philips LED Classic Spot Light Bulb 3 Pack [Warm White 2700K - GU10] 50W, Non Dimmable. for Home Indoor Lighting, Value ",52,2,4.6,993,7.87,True,https://www.amazon.com/dp/B09ZBJT5KB
-75.37,Philips,B09ZBKKGHV,"Philips Classic Spotlight Bulb, GU10 Pack of 6",52,3,4.6,2368,10.99,True,https://www.amazon.com/dp/B09ZBKKGHV
-75.37,Philips,B01KHILJ5O,"PHILIPS Classic Spotlight LED Bulb, GU10, Pack of 6",52,3,4.6,27517,9.99,True,https://www.amazon.com/dp/B01KHILJ5O
-74.14,Philips,B0F79XWF8H,"Philips Multigroom 3000 Series All-in-One 7-Piece Trimmer - Shaver and Clipper for Beard and Hair, Self-Sharpening Skin-",114,3,4.3,1930,24.99,True,https://www.amazon.com/dp/B0F79XWF8H
+96.25,Philips,B0BWNV8JMX,Philips SDXC Card 512GB + SD Adapter UHS-I U1 Reads up to 80MB/s A1 Fast App Performance V10 Memory Card for Smartphones,307,2,4.6,9508,111.11,False,https://www.amazon.com/dp/B0BWNV8JMX
+94.25,Philips,B00FEFFVRI,Philips Micro SDHC 8 GB Class 10 Memory Card with Adapter,307,4,4.6,9512,9.64,False,https://www.amazon.com/dp/B00FEFFVRI
+94.25,Philips,B073WF6FNT,Philips Micro SDXC Card 128 GB Class 10 UHS-I U1 with Adaptor,307,4,4.6,9513,25.97,False,https://www.amazon.com/dp/B073WF6FNT
+92.25,Philips,B00FEFN30U,Philips 16 GB Class 10 Micro SDHC Memory Card with Adapter,307,6,4.6,9512,8.3,False,https://www.amazon.com/dp/B00FEFN30U
+91.25,Philips,B00I3W1Y2K,Philips 32 GB Class 10 Micro SDHC Memory Card with Adapter,307,7,4.6,9512,10.61,False,https://www.amazon.com/dp/B00I3W1Y2K
+90.46,Philips,B091J61SBW,Philips Portable Radio TAR1506/00,429,1,4.0,567,34.6,False,https://www.amazon.com/dp/B091J61SBW
+90.39,Philips,B00PGD1TLK,3 x PHILIPS 25w SES E14 Small Screw Cap Pygmy Lamps >300 Degree C Microwave / Oven Rated Light Bulbs Pack,424,7,4.4,4218,6.7,False,https://www.amazon.com/dp/B00PGD1TLK
+90.25,Philips,B00KL2M3DO,Philips - Micro SDHC 64 GB Class 10 Memory Card + Adapter,307,8,4.6,9512,13.38,False,https://www.amazon.com/dp/B00KL2M3DO
+78.71,Philips,B0BS747TYL,Philips OneBlade 5 Stainless Steel Original Replacement Blades Compatible with all OneBlade Electric Razors (model QP250,173,,4.7,22820,,False,https://www.amazon.com/dp/B0BS747TYL
+77.78,Philips,B0D94NPDMD,"Philips Ultra AA Batteries, Pack of 100, Alkaline 1.5V, LR6 | Bulk Power for Offices, Remotes, Wireless Mice and Torches",31,1,4.7,1288,23.44,True,https://www.amazon.com/dp/B0D94NPDMD
+77.78,Philips,B0D94JGQGX,"Philips Ultra AA Alkaline Batteries, Pack of 40, 1.5V, LR6 | Long-Lasting Power for Remotes, Toys, Clocks and Game Contr",31,1,4.7,1288,13.49,True,https://www.amazon.com/dp/B0D94JGQGX
+77.78,Philips,B0D94HHMGB,"Philips Ultra AA & AAA Batteries, Mixed Pack of 40, Alkaline 1.5V, LR6/LR03 | Everyday Power for Remotes, Toys, Torches ",31,1,4.7,2402,11.99,True,https://www.amazon.com/dp/B0D94HHMGB
+77.78,Philips,B0D94JNXXB,"Philips Ultra AA/AAA Alkaline Batteries Combo - Great Value for Mixed Uses, Pack of 96",31,1,4.7,2402,17.98,True,https://www.amazon.com/dp/B0D94JNXXB
+77.78,Philips,B0D94J5329,"Philips Ultra AA & AAA Batteries, Mixed Pack of 48, Alkaline 1.5V, LR6/LR03 | Long-Lasting Power for Remotes, Toys, Game",31,1,4.7,2402,9.42,True,https://www.amazon.com/dp/B0D94J5329
+77.38,Philips,B0D94JY3L1,"Philips Ultra AAA Batteries, Pack of 40, Alkaline 1.5V, LR03 | Long-Lasting Power for Remotes, Toys, Clocks and Wireless",31,1,4.6,1133,12.99,True,https://www.amazon.com/dp/B0D94JY3L1
+77.38,Philips,B0D94DZSHJ,"Philips Ultra AAA Batteries, Pack of 100, Alkaline 1.5V, LR03 | Bulk Power for Offices, Remotes, Wireless Keyboards and ",31,1,4.6,1133,20.51,True,https://www.amazon.com/dp/B0D94DZSHJ
+76.38,Philips,B09ZBKRTZM,"Philips LED Classic Spot Light Bulb 3 Pack [Warm White 2700K - GU10] 35W, Non Dimmable. for Home Indoor Lighting",45,2,4.6,2369,8.49,True,https://www.amazon.com/dp/B09ZBKRTZM
+76.38,Philips,B09ZBJ883F,"Philips LED Classic Spot Light Bulb 2 Pack [Warm White 2700K - GU10] 35W, Non Dimmable. for Home Indoor Lighting",45,2,4.6,2369,6.09,True,https://www.amazon.com/dp/B09ZBJ883F
+76.32,Philips,B09ZBJPNK3,"Philips LED Classic Spot Light Bulb 2 Pack [Warm White 2700K - GU10] 50W, Non Dimmable. for Home Indoor Lighting, Value ",45,2,4.6,994,5.67,True,https://www.amazon.com/dp/B09ZBJPNK3
+76.32,Philips,B09ZBJT5KB,"Philips LED Classic Spot Light Bulb 3 Pack [Warm White 2700K - GU10] 50W, Non Dimmable. for Home Indoor Lighting, Value ",45,2,4.6,994,7.87,True,https://www.amazon.com/dp/B09ZBJT5KB
+75.38,Philips,B09ZBKKGHV,"Philips Classic Spotlight Bulb, GU10 Pack of 6",45,3,4.6,2369,10.99,True,https://www.amazon.com/dp/B09ZBKKGHV
+75.38,Philips,B01KHILJ5O,"PHILIPS Classic Spotlight LED Bulb, GU10, Pack of 6",45,3,4.6,27526,9.99,True,https://www.amazon.com/dp/B01KHILJ5O
+75.14,Philips,B0F79XWF8H,"Philips Multigroom 3000 Series All-in-One 7-Piece Trimmer - Shaver and Clipper for Beard and Hair, Self-Sharpening Skin-",128,2,4.3,1936,24.99,True,https://www.amazon.com/dp/B0F79XWF8H
 72.98,Philips,B0D94KKF6D,"Philips Ultra C Batteries, Pack of 20, Alkaline 1.5V, LR14 | High-Capacity Power for Torches, Radios and Musical Toys",31,1,4.6,560,16.99,True,https://www.amazon.com/dp/B0D94KKF6D
-72.45,Philips,B0DXLBZF4Q,"Philips OneBlade Hybrid 360 Blade Technology Electric Shaver for Face & Body, Beard Trimmer/Groomer with 3 x 360 Blade, ",298,5,4.4,14169,34.99,True,https://www.amazon.com/dp/B0DXLBZF4Q
-72.07,Philips,B0D94L16X6,"Philips Ultra 9V Batteries, Pack of 20, Alkaline, 6LR61 | Long-Lasting Power for Smoke Alarms, Radios and Guitar Pedals",31,1,4.7,429,19.49,True,https://www.amazon.com/dp/B0D94L16X6
-71.47,Philips,B0D94J2P12,"Philips Ultra D Batteries, Pack of 20, Alkaline 1.5V, LR20 | High-Capacity Power for Torches, Lanterns and Portable Radi",31,1,4.6,409,22.49,True,https://www.amazon.com/dp/B0D94J2P12
-69.78,Philips,B0CF2DJHFQ,"Philips 1000 Series Fabric Shaver, Rechargeable, USB, Safe on Garments",32,7,4.2,3074,19.99,True,https://www.amazon.com/dp/B0CF2DJHFQ
-69.69,Philips,B0F32SKXXH,"Philips OneBlade Travel Case - Perfect When On The Go, Prevents Damage, Compatible with QP27XX, QP28XX and QP6XXX, Model",298,1,4.5,284,13.49,True,https://www.amazon.com/dp/B0F32SKXXH
-69.37,Philips,B09ZBJDMM6,"Philips LED Lighting Classic Spotlight LED Bulb, GU10, Pack of 6",52,9,4.6,1704,9.09,True,https://www.amazon.com/dp/B09ZBJDMM6
-69.36,Philips,B0H4QG6WXK,"Philips GU10 LED Bulb, Warm Glow Glass Bulb, A60, 6-Pack",311,,4.6,112,,False,https://www.amazon.com/dp/B0H4QG6WXK
-69.31,Philips,B09ZBJYLBZ,"Philips LED Classic Spot Light Bulb 2 Pack [Cool White 4000K - GU10] 50W, Non Dimmable. for Home Indoor Lighting",458,2,4.6,314,4.89,True,https://www.amazon.com/dp/B09ZBJYLBZ
-69.04,Philips,B0DFVRT79C,"Philips TAR1609 Portable FM/AM radio with Internal Rechargeable Battery, AAA Battery & Crank Backup, Solar Power, Built-",45,3,4.6,366,43.99,True,https://www.amazon.com/dp/B0DFVRT79C
-65.82,Philips,B0D9HCGMMJ,Philips TAR1509 Portable FM/MW radio,431,8,4.4,644,23.3,True,https://www.amazon.com/dp/B0D9HCGMMJ
-64.98,Philips,B00E3862DE,"Philips Lint Remover and Fabric Shaver, 8800 rpm, 3 Blades, for Clothes",32,13,4.5,152522,15.99,True,https://www.amazon.com/dp/B00E3862DE
-64.2,Philips,B0GYSPCL4G,"Philips TAR3500 Multi‑Powered Emergency Radio with AM/FM, SOS Siren & Power Bank",131,2,3.9,67,49.0,True,https://www.amazon.com/dp/B0GYSPCL4G
-63.19,Philips,B0CQSPXF5B,"PHILIPS 271V8AW- 27 Inch FHD White Monitor, 75Hz, 4ms, VA, Speakers, AdaptiveSync, Flickerfree, Anti-Glare (1920 x 1080,",184,8,4.5,328,99.0,True,https://www.amazon.com/dp/B0CQSPXF5B
-61.93,Philips,B087VM4TW9,"Philips NT3650/16 Nose Trimmer Window Box, Grey, 1 Count (Pack of 1), Unisex Adult",137,14,4.0,46358,8.89,True,https://www.amazon.com/dp/B087VM4TW9
-59.91,Philips,B0CV4922DR,"PHILIPS 32E1N3100LA - 32 inch Full HD Monitor, Speaker, Tilt (1920x1080, VGA, HMDI 1.4) Black",184,9,4.4,140,163.32,True,https://www.amazon.com/dp/B0CV4922DR
-58.33,Philips,B0CRHXT8HF,"PHILIPS 241V8AW - 24"" FHD Monitor with inbuilt Speakers (1920x1080, 75 Hz, VGA, HDMI) White",184,14,4.5,442,75.0,True,https://www.amazon.com/dp/B0CRHXT8HF
-47.91,Philips,B0HJDHRJR1,"PHILIPS 32E3C2200 32 inch FHD Monitor Curved, 144Hz, VA Panel, 4ms GtG, Adaptive Sync, HDR10, Speakers, (1920x1080 HDMI ",184,2,,,179.0,True,https://www.amazon.com/dp/B0HJDHRJR1
-47.91,Philips,B0HJDB7H12,"PHILIPS 32E3C2500 32 inch WQHD Monitor Curved, 144Hz, VA Panel, 4ms GtG, Adaptive Sync, HDR10, Speakers, (2560x1440 HDMI",184,2,,,208.77,True,https://www.amazon.com/dp/B0HJDB7H12
-44.91,Philips,B0HJDC8S4W,"PHILIPS 27E3C2200 27 inch FHD Monitor Curved, 144Hz, VA Panel, 4ms GtG, Adaptive Sync, HDR10, Speakers, (1920x1080 HDMI ",183,5,,,120.0,True,https://www.amazon.com/dp/B0HJDC8S4W
-44.91,Philips,B0HJDM1S11,"PHILIPS 27E3C2500 27 inch WQHD Monitor Curved, 144Hz, VA Panel, 4ms GtG, Adaptive Sync, HDR10, Speakers, (2560x1440 HDMI",184,5,,,153.94,True,https://www.amazon.com/dp/B0HJDM1S11
+72.56,Philips,B0DXLBZF4Q,"Philips OneBlade Hybrid 360 Blade Technology Electric Shaver for Face & Body, Beard Trimmer/Groomer with 3 x 360 Blade, ",71,5,4.4,14249,34.99,True,https://www.amazon.com/dp/B0DXLBZF4Q
+72.08,Philips,B0D94L16X6,"Philips Ultra 9V Batteries, Pack of 20, Alkaline, 6LR61 | Long-Lasting Power for Smoke Alarms, Radios and Guitar Pedals",31,1,4.7,430,19.49,True,https://www.amazon.com/dp/B0D94L16X6
+71.48,Philips,B0D94J2P12,"Philips Ultra D Batteries, Pack of 20, Alkaline 1.5V, LR20 | High-Capacity Power for Torches, Lanterns and Portable Radi",31,1,4.6,410,22.49,True,https://www.amazon.com/dp/B0D94J2P12
+69.82,Philips,B0F32SKXXH,"Philips OneBlade Travel Case - Perfect When On The Go, Prevents Damage, Compatible with QP27XX, QP28XX and QP6XXX, Model",71,1,4.5,286,13.59,True,https://www.amazon.com/dp/B0F32SKXXH
+69.79,Philips,B0CF2DJHFQ,"Philips 1000 Series Fabric Shaver, Rechargeable, USB, Safe on Garments",29,7,4.2,3077,19.99,True,https://www.amazon.com/dp/B0CF2DJHFQ
+69.38,Philips,B09ZBJDMM6,"Philips LED Lighting Classic Spotlight LED Bulb, GU10, Pack of 6",45,9,4.6,1709,9.09,True,https://www.amazon.com/dp/B09ZBJDMM6
+69.35,Philips,B0H4QG6WXK,"Philips GU10 LED Bulb, Warm Glow Glass Bulb, A60, 6-Pack",346,,4.6,112,,False,https://www.amazon.com/dp/B0H4QG6WXK
+69.32,Philips,B09ZBJYLBZ,"Philips LED Classic Spot Light Bulb 2 Pack [Cool White 4000K - GU10] 50W, Non Dimmable. for Home Indoor Lighting",446,2,4.6,314,4.89,True,https://www.amazon.com/dp/B09ZBJYLBZ
+67.08,Philips,B0DFVRT79C,"Philips TAR1609 Portable FM/AM radio with Internal Rechargeable Battery, AAA Battery & Crank Backup, Solar Power, Built-",49,5,4.6,370,43.99,True,https://www.amazon.com/dp/B0DFVRT79C
+65.99,Philips,B00E3862DE,"Philips Lint Remover and Fabric Shaver, 8800 rpm, 3 Blades, for Clothes",29,12,4.5,152547,15.99,True,https://www.amazon.com/dp/B00E3862DE
+65.87,Philips,B0D9HCGMMJ,Philips TAR1509 Portable FM/MW radio,428,8,4.4,648,23.3,True,https://www.amazon.com/dp/B0D9HCGMMJ
+64.19,Philips,B0CQSPXF5B,"PHILIPS 271V8AW- 27 Inch FHD White Monitor, 75Hz, 4ms, VA, Speakers, AdaptiveSync, Flickerfree, Anti-Glare (1920 x 1080,",172,7,4.5,328,99.0,True,https://www.amazon.com/dp/B0CQSPXF5B
+63.84,Philips,B0GYSPCL4G,"Philips TAR3500 Multi‑Powered Emergency Radio with AM/FM, SOS Siren & Power Bank",123,2,3.8,70,49.0,True,https://www.amazon.com/dp/B0GYSPCL4G
+61.92,Philips,B087VM4TW9,"Philips NT3650/16 Nose Trimmer Window Box, Grey, 1 Count (Pack of 1), Unisex Adult",161,14,4.0,46367,8.89,True,https://www.amazon.com/dp/B087VM4TW9
+60.92,Philips,B0CV4922DR,"PHILIPS 32E1N3100LA - 32 inch Full HD Monitor, Speaker, Tilt (1920x1080, VGA, HMDI 1.4) Black",172,8,4.4,141,164.96,True,https://www.amazon.com/dp/B0CV4922DR
+60.34,Philips,B0CRHXT8HF,"PHILIPS 241V8AW - 24"" FHD Monitor with inbuilt Speakers (1920x1080, 75 Hz, VGA, HDMI) White",172,12,4.5,443,75.0,True,https://www.amazon.com/dp/B0CRHXT8HF
+47.91,Philips,B0HJDHRJR1,"PHILIPS 32E3C2200 32 inch FHD Monitor Curved, 144Hz, VA Panel, 4ms GtG, Adaptive Sync, HDR10, Speakers, (1920x1080 HDMI ",172,2,,,179.0,True,https://www.amazon.com/dp/B0HJDHRJR1
+47.91,Philips,B0HJDB7H12,"PHILIPS 32E3C2500 32 inch WQHD Monitor Curved, 144Hz, VA Panel, 4ms GtG, Adaptive Sync, HDR10, Speakers, (2560x1440 HDMI",172,2,,,208.77,True,https://www.amazon.com/dp/B0HJDB7H12
+45.91,Philips,B0HJDC8S4W,"PHILIPS 27E3C2200 27 inch FHD Monitor Curved, 144Hz, VA Panel, 4ms GtG, Adaptive Sync, HDR10, Speakers, (1920x1080 HDMI ",172,4,,,120.0,True,https://www.amazon.com/dp/B0HJDC8S4W
+45.91,Philips,B0HJDM1S11,"PHILIPS 27E3C2500 27 inch WQHD Monitor Curved, 144Hz, VA Panel, 4ms GtG, Adaptive Sync, HDR10, Speakers, (2560x1440 HDMI",172,4,,,168.48,True,https://www.amazon.com/dp/B0HJDM1S11
