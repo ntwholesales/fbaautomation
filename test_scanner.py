@@ -71,6 +71,22 @@ class ScannerTests(unittest.TestCase):
         self.assertGreater(c.waited,60)
         with self.assertRaises(KeepaError): c._wait_for(20)
 
+    def test_request_transport_and_rate_limit(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        first=Mock(status_code=429);first.json.return_value={"tokensLeft":-1,"refillRate":1,"refillIn":1000,"tokensConsumed":0}
+        second=Mock(status_code=200);second.json.return_value={"tokensLeft":5,"tokensConsumed":1,"products":[product()]}
+        get=Mock(side_effect=[first,second])
+        fake=SimpleNamespace(get=get,RequestException=RuntimeError)
+        c=KeepaClient("placeholder",max_wait_seconds=150)
+        with patch("keepa_client.requests",fake), patch("keepa_client.time.sleep"):
+            result=c.get_product_stats(["TESTASIN01"])
+        self.assertEqual(result[0]["domainId"],2)
+        self.assertEqual(get.call_count,2)
+        self.assertEqual(get.call_args.kwargs["params"]["domain"],2)
+        self.assertEqual(get.call_args.kwargs["params"]["stats"],180)
+        self.assertEqual(c.consumed,1)
+
     def test_entry_point_seven_brands_and_outputs(self):
         class Fake:
             consumed=10

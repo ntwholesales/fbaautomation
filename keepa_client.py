@@ -2,9 +2,10 @@
 import json
 import math
 import time
-from urllib.request import Request, urlopen
-from urllib.parse import urlencode
-from urllib.error import HTTPError, URLError
+try:
+    import requests
+except ImportError:
+    requests = None
 
 class KeepaError(Exception):
     pass
@@ -51,30 +52,40 @@ class KeepaClient:
             self.waited += seconds
 
     def _request(self, endpoint, params, cost, payload=None):
-        url = "https://api.keepa.com/" + endpoint + "?" + urlencode({
-            "key": self.key, "domain": self.domain, **params
-        })
-        body = json.dumps(payload).encode() if payload is not None else None
+        if requests is None:
+            raise KeepaError("Install requests from requirements.txt.")
+        url = "https://api.keepa.com/" + endpoint
+        query = {"key": self.key, "domain": self.domain, **params}
         for attempt in range(3):
             self._wait_for(cost)
-            req = Request(url, data=body, headers={"Content-Type": "application/json"})
             try:
-                with urlopen(req, timeout=self.timeout) as resp:
-                    data = json.load(resp)
-            except HTTPError as err:
-                if err.code != 429:
-                    # Never print an exception URL or response body containing credentials.
-                    raise KeepaError(f"Keepa {endpoint} HTTP {err.code}.") from None
+                if payload is None:
+                    resp = requests.get(url, params=query, timeout=self.timeout)
+                else:
+                    resp = requests.post(url, params=query, json=payload, timeout=self.timeout)
+            except requests.RequestException as err:
+                if attempt < 2:
+                    print(f"  Keepa {endpoint} {type(err).__name__}; retrying once allowance permits.", flush=True)
+                    time.sleep(5 * (attempt+1))
+                    continue
+                raise KeepaError(f"Keepa {endpoint} connection error ({type(err).__name__}).") from None
+            if resp.status_code == 429:
                 try:
-                    data = json.load(err)
-                except (ValueError, TypeError):
-                    data = {}
+                    data=resp.json()
+                except ValueError:
+                    data={}
                 self._remember(data)
                 if self.tokens is None:
-                    raise KeepaError("Keepa rate-limited the request; balance unknown.") from None
+                    raise KeepaError("Keepa rate-limited the request; balance unknown.")
                 continue
-            except (URLError, TimeoutError, ValueError, OSError):
-                raise KeepaError(f"Keepa {endpoint} connection or response error.") from None
+            if resp.status_code != 200:
+                raise KeepaError(f"Keepa {endpoint} HTTP {resp.status_code}.")
+            try:
+                data=resp.json()
+            except ValueError:
+                raise KeepaError(f"Keepa {endpoint} returned invalid JSON.") from None
+            if not isinstance(data, dict):
+                raise KeepaError(f"Keepa {endpoint} returned an unexpected response.")
             self._remember(data)
             if data.get("error"):
                 raise KeepaError(f"Keepa {endpoint} returned an API error.")
