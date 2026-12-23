@@ -1,101 +1,118 @@
-"""
-Daily scan entry point.
-
-    python3 main.py
-
-Loops through config.BRANDS, queries Keepa for candidates, scores them,
-and writes output/candidates_<date>.csv with the top results.
-"""
-
+"""Retrieve evidence for Amazon UK FBA sourcing candidates."""
+import argparse
 import csv
 import datetime
-import os
+import json
+from pathlib import Path
 import sys
-
 import config
 from keepa_client import KeepaClient, KeepaError
 from scoring import extract_fields, passes_filters, score_product
 
-FIELDNAMES = [
-    "score",
-    "brand",
-    "asin",
-    "title",
-    "sales_rank",
-    "offer_count",
-    "rating",
-    "review_count",
-    "price_usd",
-    "amazon_sells_it",
-    "amazon_url",
-]
+def choose_sample(asins, day, n):
+    unique = list(dict.fromkeys(a for a in asins if a not in config.EXCLUDED_ASINS))
+    core = unique[:min(3,n)]
+    rest = unique[len(core):]
+    if rest:
+        start = (day.toordinal() * max(1,n-len(core))) % len(rest)
+        core += (rest[start:] + rest[:start])[:max(0,n-len(core))]
+    return core
 
-
-def run():
-    try:
-        client = KeepaClient(api_key=config.KEEPA_API_KEY, domain=config.DOMAIN)
-    except KeepaError as e:
-        print(f"Setup error: {e}", file=sys.stderr)
-        sys.exit(1)
-
-    all_candidates = []
-
-    for brand in config.BRANDS:
-        print(f"Scanning brand: {brand} ...")
-        try:
-            asins = client.find_asins_by_brand(
-                brand,
-                max_sales_rank=config.MAX_SALES_RANK,
-                per_page=config.RESULTS_PER_BRAND,
-            )
-        except KeepaError as e:
-            print(f"  Skipping {brand} — Product Finder error: {e}", file=sys.stderr)
-            continue
-
-        if not asins:
-            print(f"  No results for {brand}.")
-            continue
-
-        print(f"  {len(asins)} ASIN(s) found, fetching stats...")
-        try:
-            products = client.get_product_stats(asins)
-        except KeepaError as e:
-            print(f"  Skipping {brand} — stats fetch error: {e}", file=sys.stderr)
-            continue
-
-        for product in products:
-            fields = extract_fields(product, brand)
-            if not passes_filters(fields, config):
-                continue
-            fields["score"] = score_product(fields)
-            all_candidates.append(fields)
-
-    if not all_candidates:
-        print("No candidates passed the filters today. Try loosening config.py thresholds.")
-        return
-
-    all_candidates.sort(key=lambda f: f["score"], reverse=True)
-    top = all_candidates[: config.TOP_N_RESULTS]
-
-    os.makedirs(config.OUTPUT_DIR, exist_ok=True)
-    today = datetime.date.today().isoformat()
-    out_path = os.path.join(config.OUTPUT_DIR, f"candidates_{today}.csv")
-
-    with open(out_path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
+def write_csv(rows, path):
+    fields = ["score"] + list(extract_fields({"domainId":2}, ""))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    with tmp.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
-        for row in top:
-            writer.writerow(row)
+        writer.writerows(rows)
+    tmp.replace(path)
 
-    print(f"\nWrote {len(top)} candidates to {out_path}\n")
-    print("Top 10:")
-    for row in top[:10]:
-        print(
-            f"  [{row['score']:>6}] {row['brand']:<12} {row['title'][:60]:<60} "
-            f"rank={row['sales_rank']} offers={row['offer_count']} "
-            f"rating={row['rating']} ${row['price_usd']}"
-        )
+def run(client, out=Path(config.OUTPUT_DIR), today=None):
+    today = today or datetime.datetime.now(datetime.timezone.utc).date()
+    rows, done, errors, counts = [], [], [], {}
+    categories = client.root_categories()
+    if not categories:
+        raise KeepaError("UK category data missing.")
+    seen = set()
+    for brand in config.BRANDS:
+        print(f"Scanning {brand}...", flush=True)
+        try:
+            found = client.find_asins_by_brand(brand, config.MAX_SALES_RANK,
+                config.RESULTS_PER_BRAND, config.BRAND_ALIASES.get(brand))
+            sample = [a for a in choose_sample(found,today,config.SAMPLE_PER_BRAND) if a not in seen]
+            seen.update(sample)
+            products = client.get_product_stats(sample)
+            candidates = []
+            for p in products:
+                if p.get("asin") not in sample:
+                    continue
+                try:
+                    f = extract_fields(p, brand, categories)
+                except ValueError:
+                    continue
+                if passes_filters(f, config):
+                    f["score"] = score_product(f)
+                    candidates.append(f)
+            candidates.sort(key=lambda r:r["score"], reverse=True)
+            checked = 0
+            for f in candidates[:config.LIVE_CHECKS_PER_BRAND]:
+                for p in client.get_product_stats([f["asin"]], live=True):
+                    if p.get("asin") != f["asin"]:
+                        continue
+                    try:
+                        fresh = extract_fields(p, brand, categories)
+                    except ValueError:
+                        continue
+                    fresh["score"] = score_product(fresh)
+                    if passes_filters(fresh, config):
+                        rows.append(fresh)
+                        checked += 1
+                        break
+            counts[brand] = {"found":len(found), "sampled":len(sample), "prequalified":len(candidates), "live_rows":checked}
+            done.append(brand)
+        except KeepaError as err:
+            errors.append({"brand": brand, "reason": str(err)})
+            print(f"  {brand}: {err}", flush=True)
+            if "wait limit" in str(err):
+                break
+    if not done:
+        raise KeepaError("No brands completed. Previous output must not be treated as fresh.")
+    rows.sort(key=lambda f:(config.BRANDS.index(f["brand"]),-f["score"]))
+    write_csv(rows, out / f"candidates_{today.isoformat()}.csv")
+    write_csv(rows, out / "latest.csv")
+    manifest = {"schema_version":2,"domain_id":2,"generated_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "brands_requested":config.BRANDS,"brands_completed":done,"brand_counts":counts,"errors":errors,
+        "row_count":len(rows),"token_usage":client.consumed,"partial":len(done)!=len(config.BRANDS)}
+    path = out / "latest_status.json"
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
+    tmp.replace(path)
+    print(json.dumps(manifest,indent=2),flush=True)
+    return rows
 
+def smoke(client):
+    p = client.get_product_stats(["B001XRXY1G"], live=True)
+    if len(p)!=1 or p[0].get("asin")!="B001XRXY1G":
+        raise KeepaError("Smoke test: expected UK benchmark not returned.")
+    s=p[0].get("stats") or {}
+    if not isinstance(s.get("current"),list) or not isinstance(s.get("avg90"),list):
+        raise KeepaError("Smoke test: expected price statistic arrays missing.")
+    f=extract_fields(p[0],"Fluval",client.root_categories())
+    print("SMOKE:",json.dumps({k:f[k] for k in (
+        "asin","domain_id","sales_rank","sales_rank_drops_180","amazon_bought_last_month_min",
+        "buy_box_gbp","buy_box_avg90_gbp","new_sellers_upper_bound","offer_evidence","bsr_percent_est"
+    )}),flush=True)
+    if f["sales_rank_drops_180"] is None or f["buy_box_avg90_gbp"] is None:
+        raise KeepaError("Smoke test: rank drops or historical Buy Box not returned.")
 
-if __name__ == "__main__":
-    run()
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--smoke",action="store_true")
+    args=parser.parse_args()
+    try:
+        client=KeepaClient(config.KEEPA_API_KEY, config.DOMAIN, max_wait_seconds=config.MAX_WAIT_SECONDS)
+        smoke(client) if args.smoke else run(client)
+    except KeepaError as err:
+        print(f"Scan failed: {err}",file=sys.stderr)
+        sys.exit(1)
