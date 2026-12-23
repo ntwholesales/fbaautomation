@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "domain_id": 2,
+  "generated_at_utc": "2026-12-23T20:28:42.390948+00:00",
+  "brands_requested": [
+    "Ryobi",
+    "BaByliss",
+    "Fluval",
+    "Logitech",
+    "Philips",
+    "Remington",
+    "HyperX"
+  ],
+  "brands_completed": [
+    "Ryobi",
+    "BaByliss",
+    "Fluval",
+    "Logitech",
+    "Philips",
+    "Remington",
+    "HyperX"
+  ],
+  "brand_counts": {
+    "Ryobi": {
+      "found": 50,
+      "sampled": 5,
+      "prequalified": 1,
+      "live_rows": 1
+    },
+    "BaByliss": {
+      "found": 50,
+      "sampled": 5,
+      "prequalified": 5,
+      "live_rows": 1
+    },
+    "Fluval": {
+      "found": 50,
+      "sampled": 5,
+      "prequalified": 5,
+      "live_rows": 1
+    },
+    "Logitech": {
+      "found": 50,
+      "sampled": 5,
+      "prequalified": 5,
+      "live_rows": 1
+    },
+    "Philips": {
+      "found": 50,
+      "sampled": 5,
+      "prequalified": 4,
+      "live_rows": 1
+    },
+    "Remington": {
+      "found": 50,
+      "sampled": 5,
+      "prequalified": 5,
+      "live_rows": 1
+    },
+    "HyperX": {
+      "found": 50,
+      "sampled": 5,
+      "prequalified": 3,
+      "live_rows": 1
+    }
+  },
+  "errors": [],
+  "row_count": 7,
+  "token_usage": 161,
+  "partial": false
+}
