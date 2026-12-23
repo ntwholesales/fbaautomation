@@ -1,57 +1,64 @@
 name: Daily FBA Product Scan
-
 on:
   schedule:
-    - cron: '45 6 * * *'
+    - cron: '17 1 * * *'
   workflow_dispatch:
-
+  push:
+    branches: [main]
+    paths:
+      - 'config.py'
+      - 'keepa_client.py'
+      - 'scoring.py'
+      - 'main.py'
+      - 'test_scanner.py'
+      - '.github/workflows/daily-scan.yml'
 permissions:
   contents: write
-
+concurrency:
+  group: fba-keepa-scan
+  cancel-in-progress: false
 jobs:
   scan:
     runs-on: ubuntu-latest
+    timeout-minutes: 290
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
       - name: Install dependencies
         run: pip install -r requirements.txt
-
-      - name: Run product scan
+      - name: Test scanner locally
+        run: python -m unittest -v test_scanner
+      - name: UK Keepa live smoke test on scanner updates
+        if: github.event_name == 'push'
+        run: python main.py --smoke
+        env:
+          KEEPA_API_KEY: ${{ secrets.KEEPA_API_KEY }}
+      - name: Run token-paced daily product scan
         run: python main.py
         env:
           KEEPA_API_KEY: ${{ secrets.KEEPA_API_KEY }}
-
-      - name: Commit latest candidates
+      - name: Commit fresh candidates and status
         run: |
-          generated_file="$(find output -maxdepth 1 -type f -name 'candidates_*.csv' | sort | tail -n 1)"
-          if [ -z "$generated_file" ]; then
-            echo "No candidate CSV was generated; nothing to commit."
-            exit 0
-          fi
-
-          cp "$generated_file" output/latest.csv
+          test -f output/latest.csv
+          test -f output/latest_status.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f output/latest.csv
-
+          git add -f output/latest.csv output/latest_status.json
           if git diff --cached --quiet; then
-            echo "Latest candidate CSV is unchanged; nothing to commit."
+            echo "Scan output unchanged."
             exit 0
           fi
-
           git commit -m "Update latest FBA scan"
           git push
-
       - name: Upload candidates
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: candidates
-          path: output/*.csv
+          path: |
+            output/latest.csv
+            output/latest_status.json

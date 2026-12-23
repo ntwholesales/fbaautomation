@@ -1,107 +1,113 @@
-"""Thin wrapper around Keepa's raw HTTP API.
-
-Two endpoints used:
-  - POST /query   -> Product Finder: brand/category/rank filters -> ASIN list
-  - GET  /product -> stats for a batch of ASINs
-"""
-
+"""Keepa API requests with a bounded, refill-aware token budget."""
 import json
+import math
 import time
-
-import requests
-
-from constants import KEEPA_PRODUCT_URL, KEEPA_QUERY_URL
-
+from urllib.request import Request, urlopen
+from urllib.parse import urlencode
+from urllib.error import HTTPError, URLError
 
 class KeepaError(Exception):
-    """An API or connection error that the scanner can report cleanly."""
-
+    pass
 
 class KeepaClient:
-    def __init__(self, api_key: str, domain: int = 1, timeout: int = 30):
+    def __init__(self, api_key, domain=2, timeout=45, max_wait_seconds=14400):
         if not api_key:
-            raise KeepaError(
-                "No Keepa API key found. Set KEEPA_API_KEY in your .env file."
-            )
-        self.api_key = api_key
+            raise KeepaError("No Keepa API key configured.")
+        if domain != 2:
+            raise KeepaError("This scanner accepts only UK Keepa domain 2.")
+        self.key = api_key
         self.domain = domain
         self.timeout = timeout
+        self.max_wait = max_wait_seconds
+        self.waited = 0
+        self.tokens = None
+        self.rate = 1
+        self.refill = 60
+        self.observed = time.monotonic()
+        self.consumed = 0
 
-    def find_asins_by_brand(
-        self, brand: str, max_sales_rank: int, per_page: int = 50
-    ) -> list[str]:
-        """Query Keepa's Product Finder for ASINs matching a brand."""
-        if not 50 <= per_page <= 10_000:
-            raise KeepaError("per_page must be between 50 and 10,000.")
-        if max_sales_rank < 1:
-            raise KeepaError("max_sales_rank must be at least 1.")
+    def _remember(self, data):
+        if isinstance(data.get("tokensLeft"), (int, float)):
+            self.tokens = data["tokensLeft"]
+            self.rate = max(float(data.get("refillRate") or 1), 0.01)
+            self.refill = max(float(data.get("refillIn") or 60000) / 1000, 1)
+            self.observed = time.monotonic()
+        self.consumed += max(0, int(data.get("tokensConsumed") or 0))
 
+    def _wait_for(self, cost):
+        if self.tokens is None:
+            return
+        elapsed = time.monotonic() - self.observed
+        # Estimate next refill(s) from the last server-provided balance.
+        if self.tokens >= cost:
+            return
+        replenishments = math.ceil((cost - self.tokens) / self.rate)
+        seconds = max(0, self.refill + (replenishments - 1) * 60 + 2 - elapsed)
+        if self.waited + seconds > self.max_wait:
+            raise KeepaError("Configured token wait limit reached.")
+        if seconds:
+            print(f"  Waiting {seconds:.0f}s for existing Keepa token allowance.", flush=True)
+            time.sleep(seconds)
+            self.waited += seconds
+
+    def _request(self, endpoint, params, cost, payload=None):
+        url = "https://api.keepa.com/" + endpoint + "?" + urlencode({
+            "key": self.key, "domain": self.domain, **params
+        })
+        body = json.dumps(payload).encode() if payload is not None else None
+        for attempt in range(3):
+            self._wait_for(cost)
+            req = Request(url, data=body, headers={"Content-Type": "application/json"})
+            try:
+                with urlopen(req, timeout=self.timeout) as resp:
+                    data = json.load(resp)
+            except HTTPError as err:
+                if err.code != 429:
+                    # Never print an exception URL or response body containing credentials.
+                    raise KeepaError(f"Keepa {endpoint} HTTP {err.code}.") from None
+                try:
+                    data = json.load(err)
+                except (ValueError, TypeError):
+                    data = {}
+                self._remember(data)
+                if self.tokens is None:
+                    raise KeepaError("Keepa rate-limited the request; balance unknown.") from None
+                continue
+            except (URLError, TimeoutError, ValueError, OSError):
+                raise KeepaError(f"Keepa {endpoint} connection or response error.") from None
+            self._remember(data)
+            if data.get("error"):
+                raise KeepaError(f"Keepa {endpoint} returned an API error.")
+            return data
+        raise KeepaError("Keepa rate limit persisted after bounded retries.")
+
+    def find_asins_by_brand(self, brand, max_sales_rank, per_page=50, aliases=None):
         selection = {
-            "brand": [brand],
-            "current_SALES_gte": 1,
-            "current_SALES_lte": max_sales_rank,
+            "brand": aliases or [brand],
+            "current_SALES_gte": 1, "current_SALES_lte": max_sales_rank,
+            "current_COUNT_NEW_gte": 1, "current_COUNT_NEW_lte": 8,
+            "current_BUY_BOX_SHIPPING_gte": 1,
             "sort": [["current_SALES", "asc"]],
-            "perPage": per_page,
-            "page": 0,
+            "perPage": per_page, "page": 0,
         }
-        data = self._request_json(
-            requests.post,
-            KEEPA_QUERY_URL,
-            params={"key": self.api_key, "domain": self.domain},
-            # For POST, Keepa expects the selection JSON itself as the body.
-            json=selection,
-        )
-        return data.get("asinList", []) or []
+        data = self._request("query", {}, 10 + math.ceil(per_page / 100), selection)
+        return data.get("asinList") or []
 
-    def get_product_stats(
-        self, asins: list[str], stats_days: int = 180
-    ) -> list[dict]:
-        """Fetch current statistics for ASINs in batches of at most 100."""
+    def get_product_stats(self, asins, stats_days=180, live=False):
         if not asins:
             return []
-        if stats_days < 1:
-            raise KeepaError("stats_days must be at least 1.")
+        # Callers keep batches small; never use a giant metered offer request.
+        if len(asins) > 10 or (live and len(asins) != 1):
+            raise KeepaError("Batch exceeds configured scanner size.")
+        params = {"asin": ",".join(asins), "stats": stats_days}
+        if live:
+            params.update({"offers": 20, "only-live-offers": 1, "update": 0})
+        else:
+            params["history"] = 0
+        data = self._request("product", params, 13 if live else len(asins))
+        return [p for p in (data.get("products") or []) if p.get("domainId") == self.domain]
 
-        products = []
-        batch_size = 100
-        for i in range(0, len(asins), batch_size):
-            batch = asins[i : i + batch_size]
-            data = self._request_json(
-                requests.get,
-                KEEPA_PRODUCT_URL,
-                params={
-                    "key": self.api_key,
-                    "domain": self.domain,
-                    "asin": ",".join(batch),
-                    "stats": stats_days,
-                    # Adds rating and review fields without paying for offer pages.
-                    "rating": 1,
-                },
-            )
-            products.extend(data.get("products", []) or [])
-            if i + batch_size < len(asins):
-                time.sleep(1)  # be gentle on the token bucket between batches
-        return products
-
-    def _request_json(self, request, url: str, **kwargs) -> dict:
-        try:
-            response = request(url, timeout=self.timeout, **kwargs)
-        except requests.RequestException as exc:
-            raise KeepaError(f"Could not reach Keepa: {exc}") from exc
-
-        if response.status_code != 200:
-            raise KeepaError(
-                f"Keepa API error {response.status_code}: {response.text[:500]}"
-            )
-
-        try:
-            data = response.json()
-        except ValueError as exc:
-            raise KeepaError("Keepa returned an invalid JSON response.") from exc
-
-        error = data.get("error")
-        if error:
-            if isinstance(error, dict):
-                error = error.get("message") or json.dumps(error)
-            raise KeepaError(f"Keepa API returned an error: {error}")
-        return data
+    def root_categories(self):
+        data = self._request("category", {"category": 0, "parents": 0}, 1)
+        return {str(k): v for k, v in (data.get("categories") or {}).items()
+                if v.get("domainId") == self.domain}

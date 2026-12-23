@@ -1,79 +1,126 @@
-"""Turn raw Keepa statistics into a 0-100 opportunity score.
+"""Extract UK Keepa evidence, not buy recommendations."""
+from datetime import datetime, timezone
 
-The score is a demand/competition heuristic, not a margin calculation:
-supplier cost, Amazon fees, and eligibility still need separate checks.
-"""
+def number(x):
+    return x if isinstance(x, (int, float)) and not isinstance(x, bool) and x >= 0 else None
 
-from constants import CSV_TYPE
+def at(arr, idx):
+    return number(arr[idx]) if isinstance(arr, list) and idx < len(arr) else None
 
-NO_DATA = -1
+def money(x):
+    return round(x / 100, 2) if number(x) is not None and x > 0 else None
 
+def stamp(x):
+    x = number(x)
+    return datetime.fromtimestamp((x + 21564000) * 60, timezone.utc).isoformat() if x and x < 20_000_000 else None
 
-def _csv_val(arr, key):
-    """Safely pull a value out of a Keepa CSV-indexed array."""
-    idx = CSV_TYPE[key]
-    if not arr or len(arr) <= idx:
-        return None
-    val = arr[idx]
-    return None if val == NO_DATA else val
+def recent(x, hours=24):
+    ts = stamp(x)
+    if ts is None:
+        return False
+    age = (datetime.now(timezone.utc) - datetime.fromisoformat(ts)).total_seconds()
+    return 0 <= age <= hours * 3600
 
-
-def extract_fields(product: dict, brand: str) -> dict:
-    """Pull the fields we care about out of a raw Keepa product object."""
-    stats = product.get("stats") or {}
-    current = stats.get("current") or []
-
-    sales_rank = _csv_val(current, "SALES")
-    offer_count = _csv_val(current, "COUNT_NEW")
-    rating_raw = _csv_val(current, "RATING")
-    review_count = _csv_val(current, "COUNT_REVIEWS")
-    price_new = _csv_val(current, "NEW")  # cents
-    amazon_price = _csv_val(current, "AMAZON")  # cents; present if Amazon sells it
-
+def offer_evidence(p):
+    s = p.get("stats") or {}
+    offers, order = p.get("offers"), p.get("liveOffersOrder")
+    # Missing, capped or stale data never becomes a verified seller count.
+    if not (p.get("offersSuccessful") is True and recent(s.get("lastOffersUpdate"))
+            and isinstance(offers, list) and isinstance(order, list)):
+        return {}
+    if len(order) >= 20 or len(set(order)) != len(order):
+        return {}
+    if any(not isinstance(i, int) or i < 0 or i >= len(offers) for i in order):
+        return {}
+    live = [offers[i] for i in order]
+    if any(not isinstance(o, dict) or not number(o.get("condition")) for o in live):
+        return {}
+    new = [o for o in live if o["condition"] == 1]
+    if any(not isinstance(o.get("sellerId"), str) or o["sellerId"] in ("", "-1", "-2")
+           or not recent(o.get("lastSeen")) for o in new):
+        return {}
+    # The reported count is an independent upper bound on distinct sellers.
+    count = at(s.get("current"), 11)
+    if not new or count is None or count > 8 or len(new) > count:
+        return {}
+    # Duplicates may be collapsed by API. If fewer new offers than reported
+    # we can verify only the <=8 upper bound, not exact distinct seller count.
+    ids = {o["sellerId"] for o in new}
+    exact = len(new) == count
     return {
-        "asin": product.get("asin"),
-        "brand": brand,
-        "title": (product.get("title") or "")[:120],
-        "sales_rank": sales_rank,
-        "offer_count": offer_count,
-        "rating": (rating_raw / 10) if rating_raw is not None else None,
-        "review_count": review_count,
-        "price_usd": (price_new / 100) if price_new is not None else None,
-        "amazon_sells_it": amazon_price is not None,
-        "amazon_url": f"https://www.amazon.com/dp/{product.get('asin')}",
+        "new_sellers_verified": len(ids) if exact else None,
+        "new_sellers_upper_bound": count,
+        "fba_new_sellers": len({o["sellerId"] for o in new if o.get("isFBA") is True}) if exact else None,
+        "amazon_active_new": any(o.get("isAmazon") is True for o in new) if exact else None,
+        "offer_evidence": "complete" if exact else "new_offer_count_upper_bound",
     }
 
+def extract_fields(p, brand, categories=None):
+    if p.get("domainId") != 2 or p.get("isRedirectASIN") is True:
+        raise ValueError("Not a verified UK product.")
+    s = p.get("stats") or {}
+    cur, a90, a30 = (s.get(k) for k in ("current", "avg90", "avg30"))
+    cat = (categories or {}).get(str(p.get("salesRankReference")), {})
+    total = number(cat.get("productCount"))
+    rank = at(cur, 3)
+    # Estimated tracked product count, not official Amazon or observed SAS green.
+    percentile = round(100 * rank / total, 4) if rank and total and rank <= total else None
+    live = offer_evidence(p)
+    recent_monthly = number(p.get("monthlySold")) if recent(p.get("lastSoldUpdate"), 30 * 24) else None
+    current_bb = money(at(cur, 18)) if recent(s.get("lastBuyBoxUpdate")) else None
+    avg_bb = money(at(a90, 18))
+    # Keep history coverage honest: an average can cover <90 days for new listings.
+    tracking = stamp(p.get("trackingSince"))
+    history_age = (datetime.now(timezone.utc) - datetime.fromisoformat(tracking)).days if tracking else None
+    bb_stats = s.get("buyBoxStats") or {}
+    # UK Amazon retail seller ID, or the API's isAmazon flag for retrieved offers.
+    amazon_ids = {"A3P5ROKL5A1OLE"}
+    if s.get("buyBoxIsAmazon") is True and s.get("buyBoxSellerId"):
+        amazon_ids.add(s["buyBoxSellerId"])
+    for o in p.get("offers") or []:
+        if o.get("isAmazon") is True and o.get("sellerId"):
+            amazon_ids.add(o["sellerId"])
+    amz_share = sum(float(v["percentageWon"]) for k,v in bb_stats.items()
+                    if k in amazon_ids and isinstance(v, dict) and number(v.get("percentageWon")) is not None)
+    amz_share = round(amz_share, 2) if bb_stats and any(k in amazon_ids for k in bb_stats) else None
+    fee = p.get("fbaFees") or {}
+    return {
+        "brand": brand, "actual_brand": p.get("brand"), "asin": p.get("asin"),
+        "domain_id": 2, "title": p.get("title"), "model": p.get("model"),
+        "part_number": p.get("partNumber"), "ean": "|".join(p.get("eanList") or []),
+        "package_quantity": p.get("packageQuantity"), "sales_rank": rank,
+        "rank_category_id": p.get("salesRankReference"), "rank_category": cat.get("name"),
+        "category_product_count_est": total, "bsr_percent_est": percentile,
+        "sales_rank_drops_180": number(s.get("salesRankDrops180")),
+        "amazon_bought_last_month_min": recent_monthly, "monthly_sold_checked_at": stamp(p.get("lastSoldUpdate")),
+        "tracking_since": tracking, "tracking_age_days": history_age,
+        "parent_asin": p.get("parentAsin"), "offer_count": at(cur, 11),
+        "avg_new_offers_90": at(a90, 11), "price_gbp": money(at(cur, 1)),
+        "buy_box_gbp": current_bb, "buy_box_avg90_gbp": avg_bb, "buy_box_avg30_gbp": money(at(a30,18)),
+        "conservative_price_gbp": min(current_bb, avg_bb) if current_bb and avg_bb and history_age is not None and history_age >= 90 else None,
+        "buy_box_checked_at": stamp(s.get("lastBuyBoxUpdate")), "offers_checked_at": stamp(s.get("lastOffersUpdate")),
+        "product_checked_at": stamp(p.get("lastUpdate")),
+        "amazon_sells_it": money(at(cur, 0)) is not None, "amazon_buy_box_now": s.get("buyBoxIsAmazon"),
+        "amazon_buy_box_share_180_pct": amz_share,
+        "amazon_out_of_stock_90_pct": at(s.get("outOfStockPercentage90"), 0),
+        "new_sellers_verified": live.get("new_sellers_verified"),
+        "new_sellers_upper_bound": live.get("new_sellers_upper_bound"),
+        "fba_new_sellers": live.get("fba_new_sellers"), "amazon_active_new": live.get("amazon_active_new"),
+        "offer_evidence": live.get("offer_evidence", "unverified"),
+        "fba_pick_pack_fee_gbp": money(fee.get("pickAndPackFee")), "fee_checked_at": stamp(fee.get("lastUpdate")),
+        "referral_fee_pct": number(p.get("referralFeePercentage")),
+        "amazon_url": f"https://www.amazon.co.uk/dp/{p.get('asin')}",
+        "fetched_at_utc": datetime.now(timezone.utc).isoformat(),
+    }
 
-def passes_filters(fields: dict, cfg) -> bool:
-    if fields["sales_rank"] is None or fields["sales_rank"] > cfg.MAX_SALES_RANK:
-        return False
-    if fields["offer_count"] is not None and fields["offer_count"] > cfg.MAX_OFFER_COUNT:
-        return False
-    if fields["rating"] is not None and fields["rating"] < cfg.MIN_RATING:
-        return False
-    if fields["review_count"] is not None and fields["review_count"] < cfg.MIN_REVIEWS:
-        return False
-    return True
+def passes_filters(f, cfg):
+    # Discovery filter only. A rank drop is not an exact sale.
+    demand = (f["sales_rank_drops_180"] or 0) >= cfg.MIN_RANK_DROPS or (f["amazon_bought_last_month_min"] or 0) >= 50
+    return bool(f["asin"] and f["sales_rank"] and f["sales_rank"] <= cfg.MAX_SALES_RANK
+                and demand and f["offer_count"] is not None and 0 < f["offer_count"] <= cfg.MAX_OFFER_COUNT
+                and f["bsr_percent_est"] is not None and f["bsr_percent_est"] <= 1)
 
-
-def score_product(fields: dict) -> float:
-    """Return a 0-100 score; higher means a more promising lead."""
-    score = 0.0
-
-    if fields["sales_rank"] is not None:
-        # Lower rank is better. Products at rank 100,000 or worse earn zero.
-        score += max(0, 50 - (fields["sales_rank"] / 2_000))
-
-    if fields["offer_count"] is not None:
-        score += max(0, 20 - fields["offer_count"])
-
-    if fields["rating"] is not None:
-        score += min(20, fields["rating"] * 4)
-
-    if fields["review_count"] is not None:
-        score += min(10, fields["review_count"] / 100)
-
-    if fields["amazon_sells_it"]:
-        score -= 20
-
-    return round(max(0, min(100, score)), 2)
+def score_product(f):
+    return (min(100, f["sales_rank_drops_180"] or 0)
+            + min(100, f["amazon_bought_last_month_min"] or 0)
+            - 5*(f["offer_count"] or 9) - 50*bool(f["amazon_sells_it"]))
