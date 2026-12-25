@@ -96,8 +96,13 @@ class KeepaClient:
         selection = {
             "brand": aliases or [brand],
             "current_SALES_gte": 1, "current_SALES_lte": max_sales_rank,
-            "current_COUNT_NEW_gte": 1, "current_COUNT_NEW_lte": 8,
+            "current_COUNT_NEW_gte": 3, "current_COUNT_NEW_lte": 8,
             "current_BUY_BOX_SHIPPING_gte": 1,
+            # Discovery filters: actual seller count and SellerAmp alerts still require verification.
+            "buyBoxIsAmazon": False,
+            "buyBoxIsUnqualified": False,
+            "buyBoxStatsTopSeller90_lte": 85,
+            "buyBoxStatsSellerCount90_gte": 2,
             "sort": [["current_SALES", "asc"]],
             "perPage": per_page, "page": 0,
         }

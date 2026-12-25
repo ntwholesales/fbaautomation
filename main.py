@@ -7,16 +7,26 @@ from pathlib import Path
 import sys
 import config
 from keepa_client import KeepaClient, KeepaError
-from scoring import extract_fields, passes_filters, score_product
+from scoring import extract_fields, passes_filters, score_product, competition_key, passes_live_filters
 
-def choose_sample(asins, day, n):
+def choose_sample(asins, day, n, recent=()):
     unique = list(dict.fromkeys(a for a in asins if a not in config.EXCLUDED_ASINS))
-    core = unique[:min(3,n)]
-    rest = unique[len(core):]
-    if rest:
-        start = (day.toordinal() * max(1,n-len(core))) % len(rest)
-        core += (rest[start:] + rest[:start])[:max(0,n-len(core))]
-    return core
+    if not unique:
+        return []
+    start = (day.toordinal() * n) % len(unique)
+    rotated = unique[start:] + unique[:start]
+    # Prefer ASINs not sampled in the preceding seven-day window.
+    prior = set(recent)
+    return ([a for a in rotated if a not in prior] + [a for a in rotated if a in prior])[:n]
+
+def sample_history(path, today):
+    try:
+        previous = json.loads(path.read_text(encoding="utf-8")).get("sample_history", {})
+    except (OSError, ValueError, AttributeError):
+        previous = {}
+    cutoff = (today - datetime.timedelta(days=6)).isoformat()
+    return {day: brands for day, brands in previous.items()
+            if cutoff <= day <= today.isoformat() and isinstance(brands, dict)} if isinstance(previous, dict) else {}
 
 def write_csv(rows, path):
     fields = ["score"] + list(extract_fields({"domainId":2}, ""))
@@ -35,12 +45,17 @@ def run(client, out=Path(config.OUTPUT_DIR), today=None):
     if not categories:
         raise KeepaError("UK category data missing.")
     seen = set()
+    history = sample_history(out / "latest_status.json", today)
+    todays_samples = dict(history.get(today.isoformat(), {}))
+    history[today.isoformat()] = todays_samples
     for brand in config.BRANDS:
         print(f"Scanning {brand}...", flush=True)
         try:
             found = client.find_asins_by_brand(brand, config.MAX_SALES_RANK,
                 config.RESULTS_PER_BRAND, config.BRAND_ALIASES.get(brand))
-            sample = [a for a in choose_sample(found,today,config.SAMPLE_PER_BRAND) if a not in seen]
+            prior = set(a for brands in history.values() for a in brands.get(brand, []))
+            sample = choose_sample([a for a in found if a not in seen], today, config.SAMPLE_PER_BRAND, prior)
+            todays_samples[brand] = list(dict.fromkeys(todays_samples.get(brand, []) + sample))
             seen.update(sample)
             products = client.get_product_stats(sample)
             candidates = []
@@ -54,7 +69,7 @@ def run(client, out=Path(config.OUTPUT_DIR), today=None):
                 if passes_filters(f, config):
                     f["score"] = score_product(f)
                     candidates.append(f)
-            candidates.sort(key=lambda r:r["score"], reverse=True)
+            candidates.sort(key=competition_key, reverse=True)
             checked = 0
             for f in candidates[:config.LIVE_CHECKS_PER_BRAND]:
                 for p in client.get_product_stats([f["asin"]], live=True):
@@ -65,11 +80,11 @@ def run(client, out=Path(config.OUTPUT_DIR), today=None):
                     except ValueError:
                         continue
                     fresh["score"] = score_product(fresh)
-                    if passes_filters(fresh, config):
+                    if passes_live_filters(fresh, config):
                         rows.append(fresh)
                         checked += 1
                         break
-            counts[brand] = {"found":len(found), "sampled":len(sample), "prequalified":len(candidates), "live_rows":checked}
+            counts[brand] = {"found":len(found), "sampled":len(sample), "prequalified":len(candidates), "live_checks":min(len(candidates), config.LIVE_CHECKS_PER_BRAND), "live_rows":checked}
             done.append(brand)
         except KeepaError as err:
             errors.append({"brand": brand, "reason": str(err)})
@@ -83,7 +98,7 @@ def run(client, out=Path(config.OUTPUT_DIR), today=None):
     write_csv(rows, out / "latest.csv")
     manifest = {"schema_version":2,"domain_id":2,"generated_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "brands_requested":config.BRANDS,"brands_completed":done,"brand_counts":counts,"errors":errors,
-        "row_count":len(rows),"token_usage":client.consumed,"partial":len(done)!=len(config.BRANDS)}
+        "sample_history":history,"discovery_strategy":"competition-first-v1","row_count":len(rows),"token_usage":client.consumed,"partial":len(done)!=len(config.BRANDS)}
     path = out / "latest_status.json"
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")

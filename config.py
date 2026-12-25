@@ -15,13 +15,15 @@ BRAND_ALIASES = {
     "Logitech": ["Logitech", "Logitech G"],
 }
 MAX_SALES_RANK = 100_000     # discovery only, not green BSR
+MIN_OFFER_COUNT = 3          # offers are a discovery proxy, not distinct sellers
 MAX_OFFER_COUNT = 8           # conservative new-offer upper bound
 MIN_RANK_DROPS = 50           # demand proxy, not units sold
-RESULTS_PER_BRAND = 50
+RESULTS_PER_BRAND = 100        # same Product Finder charge: 10 + 1 per 100
 SAMPLE_PER_BRAND = 5          # bounded to fit the existing 1-token/minute plan
 LIVE_CHECKS_PER_BRAND = 1     # more expensive, 20 offers max per candidate
 MAX_WAIT_SECONDS = 4 * 60 * 60
 OUTPUT_DIR = "output"
 EXCLUDED_ASINS = {
     "B07SVZ6SYW", "B001XRXY1G", "B07MTXLFXV", "B07DT9TTL2", "B01LPCPBQ4",
+    "B0HBX8GS9N", "B0D94NPDMD",  # owner-confirmed PL/BB flags
 }
