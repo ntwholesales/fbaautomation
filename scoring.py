@@ -83,6 +83,12 @@ def extract_fields(p, brand, categories=None):
     amz_share = sum(float(v["percentageWon"]) for k,v in bb_stats.items()
                     if k in amazon_ids and isinstance(v, dict) and number(v.get("percentageWon")) is not None)
     amz_share = round(amz_share, 2) if bb_stats and any(k in amazon_ids for k in bb_stats) else None
+    valid_winners = [v["percentageWon"] for k,v in bb_stats.items()
+                     if isinstance(k,str) and k not in ("", "-1", "-2")
+                     and isinstance(v,dict) and number(v.get("percentageWon")) is not None
+                     and 0 < v["percentageWon"] <= 100]
+    top_share = max(valid_winners, default=None)
+    winner_count = len(valid_winners) if valid_winners else None
     fee = p.get("fbaFees") or {}
     return {
         "brand": brand, "actual_brand": p.get("brand"), "asin": p.get("asin"),
@@ -102,6 +108,7 @@ def extract_fields(p, brand, categories=None):
         "product_checked_at": stamp(p.get("lastUpdate")),
         "amazon_sells_it": money(at(cur, 0)) is not None, "amazon_buy_box_now": s.get("buyBoxIsAmazon"),
         "amazon_buy_box_share_180_pct": amz_share,
+        "buy_box_top_seller_share_180_pct": top_share, "buy_box_winner_count_180": winner_count,
         "amazon_out_of_stock_90_pct": at(s.get("outOfStockPercentage90"), 0),
         "new_sellers_verified": live.get("new_sellers_verified"),
         "new_sellers_upper_bound": live.get("new_sellers_upper_bound"),
@@ -117,10 +124,35 @@ def passes_filters(f, cfg):
     # Discovery filter only. A rank drop is not an exact sale.
     demand = (f["sales_rank_drops_180"] or 0) >= cfg.MIN_RANK_DROPS or (f["amazon_bought_last_month_min"] or 0) >= 50
     return bool(f["asin"] and f["sales_rank"] and f["sales_rank"] <= cfg.MAX_SALES_RANK
-                and demand and f["offer_count"] is not None and 0 < f["offer_count"] <= cfg.MAX_OFFER_COUNT
+                and demand and f["offer_count"] is not None and cfg.MIN_OFFER_COUNT <= f["offer_count"] <= cfg.MAX_OFFER_COUNT
                 and f["bsr_percent_est"] is not None and f["bsr_percent_est"] <= 1)
 
 def score_product(f):
     return (min(100, f["sales_rank_drops_180"] or 0)
             + min(100, f["amazon_bought_last_month_min"] or 0)
             - 5*(f["offer_count"] or 9) - 50*bool(f["amazon_sells_it"]))
+
+def competition_key(f):
+    """Lexicographic priority: competition before capped demand score.
+    Missing history is unknown, not proof of an open Buy Box.
+    """
+    share = f["amazon_buy_box_share_180_pct"]
+    top = f["buy_box_top_seller_share_180_pct"]
+    oos = f["amazon_out_of_stock_90_pct"]
+    current = f["amazon_buy_box_now"]
+    # Current Buy Box and history are separate signals, with unknown between clear/risky.
+    dominated = (share is not None and share > 50) or (top is not None and top > 85)
+    return (not dominated, current is not True, current is False,
+            not f["amazon_sells_it"], oos if oos is not None else -1,
+            -top if top is not None else -101, f["buy_box_winner_count_180"] or 0,
+            score_product(f))
+
+def passes_live_filters(f, cfg):
+    # Only verified distinct active new sellers may establish both limits.
+    n = f["new_sellers_verified"]
+    share, top = f["amazon_buy_box_share_180_pct"], f["buy_box_top_seller_share_180_pct"]
+    return (passes_filters(f, cfg) and f["offer_evidence"] == "complete"
+            and n is not None and cfg.MIN_OFFER_COUNT <= n <= cfg.MAX_OFFER_COUNT
+            and f["amazon_buy_box_now"] is not True
+            and not (share is not None and share > 50)
+            and not (top is not None and top > 85))

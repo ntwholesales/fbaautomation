@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 import config, main
 from keepa_client import KeepaClient, KeepaError
-from scoring import extract_fields, offer_evidence, passes_filters
+from scoring import extract_fields, offer_evidence, passes_filters, competition_key, passes_live_filters
 
 NOW=int(dt.datetime.now(dt.timezone.utc).timestamp()/60)-21564000
 def series(entries):
@@ -17,12 +17,13 @@ def product(asin="TESTASIN01",domain=2):
     return {"asin":asin,"domainId":domain,"title":"Example","brand":"Ryobi",
         "salesRankReference":1,"trackingSince":NOW-200*1440,"lastUpdate":NOW,
         "monthlySold":50,"lastSoldUpdate":NOW,
-        "stats":{"current":series({1:2500,3:200,11:2,18:3000}),
+        "stats":{"current":series({1:2500,3:200,11:3,18:3000}),
                  "avg90":series({11:3,18:3500}),"avg30":series({18:3400}),
                  "salesRankDrops180":65,"lastOffersUpdate":NOW,"lastBuyBoxUpdate":NOW},
-        "offersSuccessful":True,"liveOffersOrder":[0,1],
+        "offersSuccessful":True,"liveOffersOrder":[0,1,2],
         "offers":[{"condition":1,"sellerId":"one","isFBA":True,"isAmazon":False,"lastSeen":NOW},
-                  {"condition":1,"sellerId":"two","isFBA":False,"isAmazon":False,"lastSeen":NOW}]}
+                  {"condition":1,"sellerId":"two","isFBA":False,"isAmazon":False,"lastSeen":NOW},
+                  {"condition":1,"sellerId":"three","isFBA":False,"isAmazon":False,"lastSeen":NOW}]}
 
 CATS={"1":{"name":"DIY","productCount":50000,"domainId":2}}
 
@@ -36,7 +37,7 @@ class ScannerTests(unittest.TestCase):
         self.assertEqual(f["amazon_bought_last_month_min"],50)
         self.assertEqual(f["bsr_percent_est"],0.4)
         self.assertTrue(passes_filters(f,config))
-        self.assertEqual(f["new_sellers_verified"],2)
+        self.assertEqual(f["new_sellers_verified"],3)
         self.assertEqual(f["fba_new_sellers"],1)
         self.assertIn("amazon.co.uk",f["amazon_url"])
 
@@ -52,15 +53,15 @@ class ScannerTests(unittest.TestCase):
         self.assertEqual(offer_evidence(p),{})
         p=product();p["stats"]["lastOffersUpdate"]=NOW-1500
         self.assertEqual(offer_evidence(p),{})
-        p=product();p["stats"]["current"][11]=3
-        self.assertEqual(offer_evidence(p)["new_sellers_upper_bound"],3)
+        p=product();p["stats"]["current"][11]=4
+        self.assertEqual(offer_evidence(p)["new_sellers_upper_bound"],4)
         self.assertIsNone(offer_evidence(p)["new_sellers_verified"])
         p=product();p["stats"]["lastBuyBoxUpdate"]=NOW-1500
         self.assertIsNone(extract_fields(p,"Ryobi",CATS)["conservative_price_gbp"])
 
     def test_seller_dedup(self):
         p=product();p["offers"][1]["sellerId"]="one"
-        self.assertEqual(offer_evidence(p)["new_sellers_verified"],1)
+        self.assertEqual(offer_evidence(p)["new_sellers_verified"],2)
 
     def test_bounded_wait(self):
         c=KeepaClient("placeholder",max_wait_seconds=100)
@@ -102,5 +103,37 @@ class ScannerTests(unittest.TestCase):
             st=json.loads((Path(d)/"latest_status.json").read_text())
             self.assertEqual(st["brands_completed"],config.BRANDS)
             self.assertFalse(st["partial"])
+
+    def test_competition_before_demand(self):
+        open_listing=extract_fields(product(),"Ryobi",CATS)
+        dominant=dict(open_listing,amazon_buy_box_now=True,amazon_sells_it=True,
+                      amazon_buy_box_share_180_pct=90, sales_rank_drops_180=5000)
+        self.assertGreater(competition_key(open_listing),competition_key(dominant))
+        self.assertFalse(passes_live_filters(dominant,config))
+        self.assertTrue(passes_live_filters(open_listing,config))
+        self.assertFalse(passes_live_filters(dict(open_listing,new_sellers_verified=2),config))
+        self.assertFalse(passes_live_filters(dict(open_listing,new_sellers_verified=None),config))
+        self.assertFalse(passes_filters(dict(open_listing,offer_count=2),config))
+
+    def test_rotation_excludes_recent_and_owner_flagged(self):
+        items=["ASIN"+str(i) for i in range(50)] + ["B0HBX8GS9N","B0D94NPDMD"]
+        day=dt.date(2026,12,25)
+        first=main.choose_sample(items,day,5)
+        second=main.choose_sample(items,day+dt.timedelta(days=1),5,first)
+        self.assertEqual(len(first),5)
+        self.assertEqual(len(second),5)
+        self.assertFalse(set(first)&set(second))
+        self.assertFalse(set(first+second)&config.EXCLUDED_ASINS)
+
+    def test_finder_budget_and_competition_filters(self):
+        c=KeepaClient("placeholder")
+        with patch.object(c,"_request",return_value={"asinList":["ASIN"]}) as request:
+            c.find_asins_by_brand("Ryobi",100000,config.RESULTS_PER_BRAND)
+            _,_,cost,selection=request.call_args.args
+            self.assertEqual(cost,11)
+            self.assertEqual(selection["current_COUNT_NEW_gte"],3)
+            self.assertEqual(selection["current_COUNT_NEW_lte"],8)
+            self.assertFalse(selection["buyBoxIsAmazon"])
+            self.assertEqual(selection["buyBoxStatsSellerCount90_gte"],2)
 
 if __name__=="__main__": unittest.main()
