@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "domain_id": 2,
-  "generated_at_utc": "2026-12-24T09:14:24.378523+00:00",
+  "generated_at_utc": "2026-12-25T09:33:17.560694+00:00",
   "brands_requested": [
     "Ryobi",
     "BaByliss",
@@ -24,7 +24,7 @@
     "Ryobi": {
       "found": 50,
       "sampled": 5,
-      "prequalified": 2,
+      "prequalified": 3,
       "live_rows": 1
     },
     "BaByliss": {
@@ -48,24 +48,24 @@
     "Philips": {
       "found": 50,
       "sampled": 5,
-      "prequalified": 3,
+      "prequalified": 5,
       "live_rows": 1
     },
     "Remington": {
       "found": 50,
       "sampled": 5,
-      "prequalified": 5,
+      "prequalified": 4,
       "live_rows": 1
     },
     "HyperX": {
       "found": 50,
       "sampled": 5,
-      "prequalified": 5,
+      "prequalified": 3,
       "live_rows": 1
     }
   },
   "errors": [],
   "row_count": 7,
-  "token_usage": 161,
+  "token_usage": 167,
   "partial": false
 }
