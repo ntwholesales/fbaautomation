@@ -1,5 +1,6 @@
 """Extract UK Keepa evidence, not buy recommendations."""
 from datetime import datetime, timezone
+import config
 
 def number(x):
     return x if isinstance(x, (int, float)) and not isinstance(x, bool) and x >= 0 else None
@@ -41,10 +42,10 @@ def offer_evidence(p):
         return {}
     # The reported count is an independent upper bound on distinct sellers.
     count = at(s.get("current"), 11)
-    if not new or count is None or count > 8 or len(new) > count:
+    if not new or count is None or count > config.MAX_OFFER_COUNT or len(new) > count:
         return {}
     # Duplicates may be collapsed by API. If fewer new offers than reported
-    # we can verify only the <=8 upper bound, not exact distinct seller count.
+    # we can verify only the configured upper bound, not exact distinct seller count.
     ids = {o["sellerId"] for o in new}
     exact = len(new) == count
     return {
