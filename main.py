@@ -98,7 +98,7 @@ def run(client, out=Path(config.OUTPUT_DIR), today=None):
     write_csv(rows, out / "latest.csv")
     manifest = {"schema_version":2,"domain_id":2,"generated_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "brands_requested":config.BRANDS,"brands_completed":done,"brand_counts":counts,"errors":errors,
-        "sample_history":history,"discovery_strategy":"competition-first-v1","row_count":len(rows),"token_usage":client.consumed,"partial":len(done)!=len(config.BRANDS)}
+        "sample_history":history,"discovery_strategy":"competition-first-v1","min_offer_count":config.MIN_OFFER_COUNT,"max_offer_count":config.MAX_OFFER_COUNT,"row_count":len(rows),"token_usage":client.consumed,"partial":len(done)!=len(config.BRANDS)}
     path = out / "latest_status.json"
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")

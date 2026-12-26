@@ -16,7 +16,7 @@ BRAND_ALIASES = {
 }
 MAX_SALES_RANK = 100_000     # discovery only, not green BSR
 MIN_OFFER_COUNT = 3          # offers are a discovery proxy, not distinct sellers
-MAX_OFFER_COUNT = 8           # conservative new-offer upper bound
+MAX_OFFER_COUNT = 15           # conservative new-offer upper bound
 MIN_RANK_DROPS = 50           # demand proxy, not units sold
 RESULTS_PER_BRAND = 100        # same Product Finder charge: 10 + 1 per 100
 SAMPLE_PER_BRAND = 5          # bounded to fit the existing 1-token/minute plan
