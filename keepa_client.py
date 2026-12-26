@@ -2,6 +2,7 @@
 import json
 import math
 import time
+import config
 try:
     import requests
 except ImportError:
@@ -96,7 +97,7 @@ class KeepaClient:
         selection = {
             "brand": aliases or [brand],
             "current_SALES_gte": 1, "current_SALES_lte": max_sales_rank,
-            "current_COUNT_NEW_gte": 3, "current_COUNT_NEW_lte": 8,
+            "current_COUNT_NEW_gte": config.MIN_OFFER_COUNT, "current_COUNT_NEW_lte": config.MAX_OFFER_COUNT,
             "current_BUY_BOX_SHIPPING_gte": 1,
             # Discovery filters: actual seller count and SellerAmp alerts still require verification.
             "buyBoxIsAmazon": False,
