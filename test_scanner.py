@@ -46,7 +46,7 @@ class ScannerTests(unittest.TestCase):
             extract_fields(product(domain=1),"Ryobi",CATS)
 
     def test_missing_crowded_stale(self):
-        for val in (9,-2):
+        for val in (16,-2):
             p=product(); p["stats"]["current"][11]=val
             self.assertEqual(offer_evidence(p),{})
         p=product();p["offersSuccessful"]=False
@@ -58,6 +58,21 @@ class ScannerTests(unittest.TestCase):
         self.assertIsNone(offer_evidence(p)["new_sellers_verified"])
         p=product();p["stats"]["lastBuyBoxUpdate"]=NOW-1500
         self.assertIsNone(extract_fields(p,"Ryobi",CATS)["conservative_price_gbp"])
+
+    def test_wider_seller_bounds(self):
+        for count in (3, 8, 9, 15, 16):
+            p=product(); p["stats"]["current"][11]=count
+            p["offers"]=[{"condition":1,"sellerId":f"seller{i}","isFBA":True,"isAmazon":False,"lastSeen":NOW} for i in range(count)]
+            p["liveOffersOrder"]=list(range(count))
+            f=extract_fields(p,"Ryobi",CATS)
+            self.assertEqual(passes_live_filters(f,config),count<=15)
+            if count<=15:
+                self.assertEqual(f["new_sellers_verified"],count)
+        p=product(); p["stats"]["current"][11]=15
+        f=extract_fields(p,"Ryobi",CATS)
+        self.assertEqual(f["new_sellers_upper_bound"],15)
+        self.assertIsNone(f["new_sellers_verified"])
+        self.assertFalse(passes_live_filters(f,config))
 
     def test_seller_dedup(self):
         p=product();p["offers"][1]["sellerId"]="one"
@@ -103,6 +118,8 @@ class ScannerTests(unittest.TestCase):
             st=json.loads((Path(d)/"latest_status.json").read_text())
             self.assertEqual(st["brands_completed"],config.BRANDS)
             self.assertFalse(st["partial"])
+            self.assertEqual(st["min_offer_count"],3)
+            self.assertEqual(st["max_offer_count"],15)
 
     def test_competition_before_demand(self):
         open_listing=extract_fields(product(),"Ryobi",CATS)
@@ -132,7 +149,7 @@ class ScannerTests(unittest.TestCase):
             _,_,cost,selection=request.call_args.args
             self.assertEqual(cost,11)
             self.assertEqual(selection["current_COUNT_NEW_gte"],3)
-            self.assertEqual(selection["current_COUNT_NEW_lte"],8)
+            self.assertEqual(selection["current_COUNT_NEW_lte"],15)
             self.assertFalse(selection["buyBoxIsAmazon"])
             self.assertEqual(selection["buyBoxStatsSellerCount90_gte"],2)
 
