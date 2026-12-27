@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "domain_id": 2,
-  "generated_at_utc": "2026-12-26T18:58:08.495027+00:00",
+  "generated_at_utc": "2026-12-27T08:53:57.947113+00:00",
   "brands_requested": [
     "Ryobi",
     "BaByliss",
@@ -22,49 +22,49 @@
   ],
   "brand_counts": {
     "Ryobi": {
-      "found": 78,
+      "found": 77,
       "sampled": 5,
       "prequalified": 5,
       "live_checks": 1,
       "live_rows": 1
     },
     "BaByliss": {
-      "found": 49,
+      "found": 53,
       "sampled": 5,
-      "prequalified": 0,
-      "live_checks": 0,
+      "prequalified": 5,
+      "live_checks": 1,
       "live_rows": 0
     },
     "Fluval": {
       "found": 100,
       "sampled": 5,
-      "prequalified": 4,
+      "prequalified": 2,
       "live_checks": 1,
       "live_rows": 1
     },
     "Logitech": {
       "found": 100,
       "sampled": 5,
-      "prequalified": 0,
-      "live_checks": 0,
-      "live_rows": 0
+      "prequalified": 1,
+      "live_checks": 1,
+      "live_rows": 1
     },
     "Philips": {
       "found": 100,
       "sampled": 5,
-      "prequalified": 5,
+      "prequalified": 4,
       "live_checks": 1,
       "live_rows": 0
     },
     "Remington": {
       "found": 39,
       "sampled": 5,
-      "prequalified": 5,
-      "live_checks": 1,
+      "prequalified": 0,
+      "live_checks": 0,
       "live_rows": 0
     },
     "HyperX": {
-      "found": 32,
+      "found": 34,
       "sampled": 5,
       "prequalified": 4,
       "live_checks": 1,
@@ -209,12 +209,63 @@
         "B0DQQT2ZS3",
         "B08NSJFNSS"
       ]
+    },
+    "2026-12-27": {
+      "Ryobi": [
+        "B0BGYFTPGK",
+        "B0CY2XNW2X",
+        "B0BFWM5XKW",
+        "B0045FUA6U",
+        "B07WR2S22Q"
+      ],
+      "BaByliss": [
+        "B092N6G5HZ",
+        "B008F5CANW",
+        "B00HEOC4K4",
+        "B00SH7TONW",
+        "B0B642FRJX"
+      ],
+      "Fluval": [
+        "B0089E5VLC",
+        "B07VWQBFK7",
+        "B06XFZVZBK",
+        "B00FURG5CU",
+        "B0DXL1F79P"
+      ],
+      "Logitech": [
+        "B002GHBUTK",
+        "B09J1TB35S",
+        "B07W7MNYXB",
+        "B07W5JJ4V7",
+        "B07CKDJ55F"
+      ],
+      "Philips": [
+        "B0B467PYM7",
+        "B000E8JNL0",
+        "B074M9DZ4M",
+        "B01CP4T7CU",
+        "B0GZP29Q4V"
+      ],
+      "Remington": [
+        "B01DKWQPLW",
+        "B0D49TDKFB",
+        "B01KWEW7OK",
+        "B0HKFYKCVC",
+        "B09RN8Q4CW"
+      ],
+      "HyperX": [
+        "B0DXW278KB",
+        "B0BCFKG49M",
+        "B0C14GFQL8",
+        "B0GRWHFTZ8",
+        "B0D8NFNPGB"
+      ]
     }
   },
   "discovery_strategy": "competition-first-v1",
   "min_offer_count": 3,
   "max_offer_count": 15,
-  "row_count": 3,
-  "token_usage": 147,
+  "row_count": 4,
+  "token_usage": 153,
   "partial": false
 }
