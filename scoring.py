@@ -1,6 +1,7 @@
 """Extract UK Keepa evidence, not buy recommendations."""
 from datetime import datetime, timezone
 import config
+from stock_history import summarize_stock
 
 def number(x):
     return x if isinstance(x, (int, float)) and not isinstance(x, bool) and x >= 0 else None
@@ -104,6 +105,8 @@ def extract_fields(p, brand, categories=None):
         "parent_asin": p.get("parentAsin"), "offer_count": at(cur, 11),
         "avg_new_offers_90": at(a90, 11), "price_gbp": money(at(cur, 1)),
         "buy_box_gbp": current_bb, "buy_box_avg90_gbp": avg_bb, "buy_box_avg30_gbp": money(at(a30,18)),
+        # This is a reported weighted average, not proof of full 365-day coverage.
+        "buy_box_avg365_reported_gbp": money(at(s.get("avg365"),18)) if history_age is not None and history_age >= 365 else None,
         "conservative_price_gbp": min(current_bb, avg_bb) if current_bb and avg_bb and history_age is not None and history_age >= 90 else None,
         "buy_box_checked_at": stamp(s.get("lastBuyBoxUpdate")), "offers_checked_at": stamp(s.get("lastOffersUpdate")),
         "product_checked_at": stamp(p.get("lastUpdate")),
@@ -115,6 +118,7 @@ def extract_fields(p, brand, categories=None):
         "new_sellers_upper_bound": live.get("new_sellers_upper_bound"),
         "fba_new_sellers": live.get("fba_new_sellers"), "amazon_active_new": live.get("amazon_active_new"),
         "offer_evidence": live.get("offer_evidence", "unverified"),
+        **(summarize_stock(p) if live else summarize_stock({})),
         "fba_pick_pack_fee_gbp": money(fee.get("pickAndPackFee")), "fee_checked_at": stamp(fee.get("lastUpdate")),
         "referral_fee_pct": number(p.get("referralFeePercentage")),
         "amazon_url": f"https://www.amazon.co.uk/dp/{p.get('asin')}",
@@ -157,3 +161,4 @@ def passes_live_filters(f, cfg):
             and f["amazon_buy_box_now"] is not True
             and not (share is not None and share > 50)
             and not (top is not None and top > 85))
+

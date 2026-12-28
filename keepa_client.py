@@ -118,13 +118,17 @@ class KeepaClient:
             raise KeepaError("Batch exceeds configured scanner size.")
         params = {"asin": ",".join(asins), "stats": stats_days}
         if live:
-            params.update({"offers": 20, "only-live-offers": 1, "update": 0})
+            # Only existing finalist requests receive the stock-history add-on.
+            # Up to 2 additional tokens; do not issue a second product request.
+            params.update({"offers": 20, "only-live-offers": 1, "update": 0,
+                           "stock": 1, "history": 1, "days": 365})
         else:
             params["history"] = 0
-        data = self._request("product", params, 13 if live else len(asins))
+        data = self._request("product", params, 15 if live else len(asins))
         return [p for p in (data.get("products") or []) if p.get("domainId") == self.domain]
 
     def root_categories(self):
         data = self._request("category", {"category": 0, "parents": 0}, 1)
         return {str(k): v for k, v in (data.get("categories") or {}).items()
                 if v.get("domainId") == self.domain}
+

@@ -98,7 +98,7 @@ def run(client, out=Path(config.OUTPUT_DIR), today=None):
     write_csv(rows, out / "latest.csv")
     manifest = {"schema_version":2,"domain_id":2,"generated_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "brands_requested":config.BRANDS,"brands_completed":done,"brand_counts":counts,"errors":errors,
-        "sample_history":history,"discovery_strategy":"competition-first-v1","min_offer_count":config.MIN_OFFER_COUNT,"max_offer_count":config.MAX_OFFER_COUNT,"row_count":len(rows),"token_usage":client.consumed,"partial":len(done)!=len(config.BRANDS)}
+        "sample_history":history,"discovery_strategy":"competition-first-v1","min_offer_count":config.MIN_OFFER_COUNT,"max_offer_count":config.MAX_OFFER_COUNT,"row_count":len(rows),"stock_history_requested":True,"rows_with_stock_history":sum(r["stock_sellers_with_data"]>0 for r in rows),"rows_with_30d_stock_intervals":sum(r["stock_sellers_with_30d_intervals"]>0 for r in rows),"token_usage":client.consumed,"partial":len(done)!=len(config.BRANDS)}
     path = out / "latest_status.json"
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
@@ -116,7 +116,7 @@ def smoke(client):
     f=extract_fields(p[0],"Fluval",client.root_categories())
     print("SMOKE:",json.dumps({k:f[k] for k in (
         "asin","domain_id","sales_rank","sales_rank_drops_180","amazon_bought_last_month_min",
-        "buy_box_gbp","buy_box_avg90_gbp","new_sellers_upper_bound","offer_evidence","bsr_percent_est"
+        "buy_box_gbp","buy_box_avg90_gbp","new_sellers_upper_bound","offer_evidence","bsr_percent_est","buy_box_avg365_reported_gbp","stock_evidence","stock_sellers_with_data","stock_sellers_with_30d_intervals"
     )}),flush=True)
     if f["sales_rank_drops_180"] is None or f["buy_box_avg90_gbp"] is None:
         raise KeepaError("Smoke test: rank drops or historical Buy Box not returned.")
@@ -131,3 +131,4 @@ if __name__=="__main__":
     except KeepaError as err:
         print(f"Scan failed: {err}",file=sys.stderr)
         sys.exit(1)
+
