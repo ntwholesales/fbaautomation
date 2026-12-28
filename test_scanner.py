@@ -6,6 +6,8 @@ from unittest.mock import patch
 import config, main
 from keepa_client import KeepaClient, KeepaError
 from scoring import extract_fields, offer_evidence, passes_filters, competition_key, passes_live_filters
+from stock_history import summarize_stock, summarize_offer
+import json
 
 NOW=int(dt.datetime.now(dt.timezone.utc).timestamp()/60)-21564000
 def series(entries):
@@ -108,7 +110,12 @@ class ScannerTests(unittest.TestCase):
             consumed=10
             def root_categories(self):return CATS
             def find_asins_by_brand(self,brand,*args):return [brand.replace(" ","")+"_ASIN"]
-            def get_product_stats(self,asins,**kwargs):return [product(a) for a in asins]
+            def get_product_stats(self,asins,**kwargs):
+                rows = [product(a) for a in asins]
+                if kwargs.get("live"):
+                    for p in rows:
+                        p["offers"][0].update(lastStockUpdate=NOW,stockCSV=[NOW-3*1440,4,NOW,2])
+                return rows
         with tempfile.TemporaryDirectory() as d:
             rows=main.run(Fake(),Path(d))
             self.assertEqual(len(rows),7)
@@ -120,6 +127,13 @@ class ScannerTests(unittest.TestCase):
             self.assertFalse(st["partial"])
             self.assertEqual(st["min_offer_count"],3)
             self.assertEqual(st["max_offer_count"],15)
+            self.assertEqual(st["rows_with_stock_history"],7)
+            self.assertEqual(st["rows_with_30d_stock_intervals"],7)
+            import csv
+            with (Path(d)/"latest.csv").open() as h:
+                data=list(csv.DictReader(h))
+            self.assertEqual(len(data),7)
+            self.assertEqual(json.loads(data[0]["seller_stock_history_json"])["one"][0]["windows"]["30"]["observed_uncapped_stock_decline_units"],2)
 
     def test_competition_before_demand(self):
         open_listing=extract_fields(product(),"Ryobi",CATS)
@@ -153,4 +167,70 @@ class ScannerTests(unittest.TestCase):
             self.assertFalse(selection["buyBoxIsAmazon"])
             self.assertEqual(selection["buyBoxStatsSellerCount90_gte"],2)
 
+
+    def test_stock_request_only_on_live_finalists(self):
+        c=KeepaClient("placeholder")
+        with patch.object(c,"_request",return_value={"products":[product()]}) as request:
+            c.get_product_stats(["TESTASIN01"],live=False)
+            _,params,cost=request.call_args.args
+            self.assertEqual(cost,1)
+            self.assertNotIn("stock",params)
+            c.get_product_stats(["TESTASIN01"],live=True)
+            _,params,cost=request.call_args.args
+            self.assertEqual(cost,15)
+            self.assertEqual(params["stock"],1)
+            self.assertEqual(params["days"],365)
+            self.assertEqual(params["offers"],20)
+            self.assertEqual(params["only-live-offers"],1)
+        with self.assertRaises(KeepaError):
+            c.get_product_stats(["X","Y"],live=True)
+
+    def test_stock_windows_preserve_seller_and_fulfilment(self):
+        p=product()
+        p["offers"][0].update(lastStockUpdate=NOW,stockCSV=[NOW-40*1440,20,NOW-20*1440,18,NOW-6*1440,15,NOW-2*1440,20,NOW,16],
+                             offerCSV=[NOW-40*1440,2000,0,NOW-5*1440,2500,200])
+        p["offers"][1].update(sellerId="one",lastStockUpdate=NOW,stockCSV=[NOW-4*1440,12,NOW,7])
+        p["offers"].append(dict(p["offers"][0],sellerId="historical"))
+        d=summarize_stock(p,NOW)
+        groups=json.loads(d["seller_stock_history_json"])
+        self.assertEqual(d["stock_sellers_with_data"],1)
+        self.assertEqual(d["stock_sellers_with_30d_intervals"],1)
+        self.assertEqual(set(groups),{"one"})
+        fba,fbm=groups["one"]
+        self.assertEqual((fba["fulfilment"],fbm["fulfilment"]),("FBA","FBM"))
+        self.assertEqual(fba["windows"]["7"]["observed_uncapped_stock_decline_units"],4)
+        self.assertEqual(fba["windows"]["30"]["observed_uncapped_stock_decline_units"],7)
+        self.assertEqual(fba["windows"]["90"]["observed_uncapped_stock_decline_units"],9)
+        self.assertEqual(fba["windows"]["30"]["observed_uncapped_stock_increase_units"],5)
+        self.assertEqual(fba["windows"]["30"]["observed_price_low_gbp"],20.0)
+        self.assertEqual(fba["latest_offer_price_inc_shipping_gbp"],27.0)
+        self.assertEqual(fbm["windows"]["30"]["observed_uncapped_stock_decline_units"],5)
+        self.assertEqual(fba["current_observed_stock_uncapped"],16)
+
+    def test_stock_limits_missing_and_stale_not_sales(self):
+        p=product()
+        o=p["offers"][0]
+        o.update(lastStockUpdate=NOW,stockCSV=[NOW-6*1440,10,NOW-5*1440,3,NOW-4*1440,9,NOW-2*1440,-1,NOW,2],
+                 stockLimit=[NOW-7*1440,1,NOW-4*1440,-1])
+        d=summarize_offer(o,NOW)
+        self.assertIsNone(d["windows"]["7"]["observed_uncapped_stock_decline_units"])
+        self.assertEqual(d["windows"]["7"]["excluded_intervals"],4)
+        o["stockLimit"]=[NOW-5*1440]  # malformed cap data should never allow movement
+        self.assertIsNone(summarize_offer(o,NOW)["current_observed_stock_uncapped"])
+        o["lastStockUpdate"]=NOW-8*1440
+        self.assertEqual(summarize_stock(p,NOW)["stock_evidence"],"unavailable")
+        o.update(lastStockUpdate=NOW,stockCSV=[NOW,3],stockLimit=[])
+        d=summarize_stock(p,NOW)
+        self.assertEqual(d["stock_sellers_with_data"],1)
+        self.assertEqual(d["stock_sellers_with_30d_intervals"],0)
+        self.assertIsNone(json.loads(d["seller_stock_history_json"])["one"][0]["windows"]["30"]["observed_uncapped_stock_decline_units"])
+
+    def test_yearly_reported_average_not_invented_for_new_listing(self):
+        p=product()
+        p["stats"]["avg365"]=series({18:4000})
+        self.assertIsNone(extract_fields(p,"Ryobi",CATS)["buy_box_avg365_reported_gbp"])
+        p["trackingSince"]=NOW-400*1440
+        self.assertEqual(extract_fields(p,"Ryobi",CATS)["buy_box_avg365_reported_gbp"],40)
+
 if __name__=="__main__": unittest.main()
+

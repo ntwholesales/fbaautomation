@@ -27,3 +27,28 @@ It does not purchase extra API allowance or change the Keepa plan.
 
 API definitions: https://keepa.com/api-docs/statistics-object.html,
 https://keepa.com/api-docs/product-object.html, https://keepa.com/api-docs/offer-object.html.
+
+
+### Seller-level stock-history trial
+
+Only the existing bounded live checks request `stock=1`, `history=1` and
+`days=365`. This incurs at most two additional tokens per successful live
+product (usually at most seven products/day, so up to 14 extra tokens), within
+the same one-token-per-minute subscription and existing wait ceiling. The
+preliminary requests, seller-count criteria and sampling limits are unchanged.
+No extra product request is made for the stock add-on.
+
+`seller_stock_history_json` groups currently fresh new offers by actual seller ID,
+with separate FBA/FBM records, stock validity/freshness and 7/30/90/180/365-day
+observed stock movements, event spans, excluded intervals and observed
+price ranges. Stock history can be missing, capped, sparse or stale; the
+scanner ignores intervals with negative observations or detected purchase caps,
+does not allocate declines straddling the start of a window, and does not count
+missing or stale stock as zero. A positive observed decline is **not audited
+sales**. It may reflect stock movements, removals, corrections, replenishment,
+or quantity restrictions. Do not aggregate FBA and FBM into seller sales or
+claim complete market coverage. Keepa generally supplies stock for only some
+offers, often the top ten. The manifest records coverage for exported candidates;
+the yearly Buy Box average is only the reported weighted value and must be
+checked for sufficient history. Source verification, SellerAmp alerts, exact
+demand, competition, margin, and documentation remain necessary.
